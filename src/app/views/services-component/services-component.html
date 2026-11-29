@@ -1,50 +1,63 @@
-<!-- Componente de Servicios HTML -->
-<!-- Lista los servicios REALES de la base de datos, agrupados por categoría -->
-<div class=" w-full min-h-screen bg-[var(--white-beauty)] font-['Nunito Sans'] ">
-    <div class=" max-w-[85vw] mx-auto p-[2vw] ">
-        <!-- Encabezado principal de la página -->
-        <h1 class="pt-[4vw]  font-bold text-black text-[3vw] mb-[1vw] text-center">Nuestros Servicios</h1>
-        <p class="pt-[1vw] text-center text-[1vw] mb-[1vw] text-gray-800">
-            Descubre una amplia gama de tratamientos diseñados para realzar tu bienestar y belleza natural.
-        </p>
-
-        <!-- Toast para mensajes de error -->
+<div class="min-h-screen w-full bg-[#fdf2f8] font-['Nunito Sans']">
+    <div class="mx-auto w-[90vw] max-w-[85vw] px-[2vw] pb-[5vw] pt-[3vw]">
         <p-toast position="top-right"></p-toast>
 
-        <!-- Estado: cargando -->
+        <header class="mb-[3vw] text-center">
+            <p class="text-xs font-semibold tracking-[0.2em] text-[#f3a1c4] md:text-sm">BEAUTY SPA</p>
+            <h1 class="mt-[0.8vw] text-3xl font-bold text-[var(--dark-beauty-text)] md:text-4xl">
+                Nuestros servicios
+            </h1>
+            <p class="mx-auto mt-[1vw] max-w-[45rem] text-sm leading-relaxed text-gray-600 md:text-base">
+                Descubre una amplia gama de tratamientos diseñados para realzar tu bienestar y belleza natural.
+            </p>
+            <span class="mx-auto mt-[1.2vw] block h-1 w-20 rounded-full bg-[#f3a1c4]"></span>
+        </header>
+
         @if (cargando()) {
-            <p class="text-center text-[1.2vw] text-gray-500 py-[4vw]">Cargando servicios...</p>
+            <p class="py-[4vw] text-center text-sm text-gray-500">Cargando servicios...</p>
         } @else {
-            <!-- Secciones generadas desde la API, una por categoría real -->
-            @for (cat of categorias(); track cat.nombre) {
-                <h1 class="pt-[4vw] font-bold text-black text-[2vw] pb-[2vw]">{{ cat.nombre }}</h1>
-
-                <div class="grid grid-cols-3 gap-[2vw]">
-                    @for (s of cat.servicios; track s.idServicios) {
-                        <div
-                            class="bg-gray-100 shadow-md w-full rounded-[1vw] text-[1vw] flex flex-col zoom-hover">
-                            <img [src]="imagenDe(s)" class="w-full h-[20vw] object-cover rounded-t-[1vw]">
-                            <div class="p-[2vw] flex flex-col flex-1">
-                                <h1 class=" font-bold text-black text-[1.5vw] mb-[1vw]">{{ s.nombre }}</h1>
-                                <p class="text-[1vw] text-gray-800">{{ s.descripcion }}</p>
-
-                                <div class="mt-auto pt-[1.5vw] flex justify-between items-center">
-                                    <span class="font-bold text-[#f3a1c4] text-[1.3vw]">
-                                        {{ s.costo | currency:'COP':'symbol':'1.0-0' }}
-                                    </span>
-                                    <span class="text-[0.9vw] text-gray-600">{{ s.duracionMinutos }} min</span>
-                                </div>
-
-                                <button (click)="agendar(s.idServicios)"
-                                    class="mt-[1vw] w-full bg-[#f3a1c4] cursor-pointer font-bold py-[0.8vw] rounded hover:bg-[#ff69b4] transition-colors duration-300">
-                                    Agendar
-                                </button>
-                            </div>
+            <div class="space-y-[3vw]">
+                @for (cat of categorias(); track cat.nombre) {
+                    <section>
+                        <div class="mb-[1.5vw] flex items-center gap-[0.8vw]">
+                            <span class="h-8 w-1 rounded-full bg-[#f3a1c4]"></span>
+                            <h2 class="text-xl font-bold text-[var(--dark-beauty-text)] md:text-2xl">
+                                {{ cat.nombre }}
+                            </h2>
                         </div>
-                    }
-                </div>
-            }
-        }
 
+                        <div class="grid grid-cols-1 gap-[2vw] sm:grid-cols-2 xl:grid-cols-3">
+                            @for (s of cat.servicios; track s.idServicios) {
+                                <article
+                                    class="zoom-hover flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-md">
+                                    <img [src]="imagenDe(s)" [alt]="s.nombre"
+                                        class="h-48 w-full object-cover md:h-56">
+                                    <div class="flex flex-1 flex-col p-[1.5vw]">
+                                        <h3 class="text-lg font-bold leading-tight text-[var(--dark-beauty-text)]">
+                                            {{ s.nombre }}
+                                        </h3>
+                                        <p class="mt-2 flex-1 text-sm leading-relaxed text-gray-600">
+                                            {{ s.descripcion }}
+                                        </p>
+
+                                        <div class="mt-[1.5vw] flex items-center justify-between gap-3">
+                                            <span class="text-lg font-bold text-[#ff69b4]">
+                                                {{ s.costo | currency:'COP':'symbol':'1.0-0' }}
+                                            </span>
+                                            <span class="text-xs text-gray-500">{{ s.duracionMinutos }} min</span>
+                                        </div>
+
+                                        <button (click)="agendar(s.idServicios)"
+                                            class="mt-[1vw] w-full cursor-pointer rounded-full bg-[#f3a1c4] py-[0.7vw] text-sm font-bold text-white transition-colors duration-300 hover:bg-[#ff69b4]">
+                                            Agendar
+                                        </button>
+                                    </div>
+                                </article>
+                            }
+                        </div>
+                    </section>
+                }
+            </div>
+        }
     </div>
 </div>
