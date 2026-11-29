@@ -1,4 +1,4 @@
 export const environment = {
   production: false,
-  apiUrl: 'https://localhost:7266/',
+  apiUrl: 'https://api-project-beauty.onrender.com/',
 };
