@@ -1,4 +1,4 @@
-<div class="font-['Nunito_Sans'] min-h-screen bg-[#fdf6f9] pb-[4vw]">
+<div class="font-['Nunito_Sans'] min-h-screen bg-[var(--white-beauty)] pb-[4vw]">
     <div class="w-[85vw] mx-auto pt-[3vw]">
 
         @if (cargando()) {
@@ -9,18 +9,18 @@
             <div class="text-center py-[8vw]">
                 <p class="text-[1vw] text-gray-500 mb-[1.5vw]">No pudimos cargar tu cuenta.</p>
                 <button (click)="irAlLogin()"
-                    class="bg-[#f3a1c4] hover:bg-[#ff69b4] transition-colors text-white font-bold text-[0.9vw] px-[2.5vw] py-[0.9vw] rounded-full cursor-pointer">
+                    class="bg-[var(--pink-beauty)] hover:bg-[var(--pink-beauty-hover)] transition-colors text-white font-bold text-[0.9vw] px-[2.5vw] py-[0.9vw] rounded-full cursor-pointer">
                     Volver al inicio de sesión
                 </button>
             </div>
         } @else {
 
             <!-- ============ BANNER DE CUENTA ============ -->
-            <div class="bg-white rounded-[1.5vw] border border-[#f3a1c4] p-[2vw] flex items-center gap-[2vw] shadow-sm">
+            <div class="bg-white rounded-[1.5vw] border border-[var(--pink-beauty)] p-[2vw] flex items-center gap-[2vw] shadow-sm">
                 <!-- Avatar con foto de localStorage o inicial -->
                 <div class="relative shrink-0">
                     <div
-                        class="h-[9vw] w-[9vw] rounded-full overflow-hidden bg-[#f3a1c4] flex items-center justify-center text-white text-[3vw] font-bold">
+                        class="h-[9vw] w-[9vw] rounded-full overflow-hidden bg-[var(--pink-beauty)] flex items-center justify-center text-white text-[3vw] font-bold">
                         @if (foto()) {
                             <img [src]="foto()" alt="Foto de perfil" class="h-full w-full object-cover">
                         } @else {
@@ -28,7 +28,7 @@
                         }
                     </div>
                     <label
-                        class="absolute bottom-0 right-0 bg-white border border-[#f3a1c4] rounded-full px-[0.7vw] py-[0.3vw] text-[0.7vw] font-bold text-[#e278a9] cursor-pointer hover:bg-[#fce7f3] whitespace-nowrap">
+                        class="absolute bottom-0 right-0 bg-white border border-[var(--pink-beauty)] rounded-full px-[0.7vw] py-[0.3vw] text-[0.7vw] font-bold text-[var(--pink-beauty-hover)] cursor-pointer hover:bg-[var(--white-beauty)] whitespace-nowrap">
                         Cambiar foto
                         <input type="file" accept="image/*" class="hidden" (change)="alElegirFoto($event)">
                     </label>
@@ -37,11 +37,11 @@
                 <!-- Datos del banner -->
                 <div class="flex-1">
                     <div class="flex items-center gap-[1vw] flex-wrap">
-                        <h1 class="text-[1.8vw] font-bold text-[#3a2c31]">
+                        <h1 class="text-[1.8vw] font-bold text-[var(--dark-beauty-text)]">
                             {{ perfil()!.nombres }} {{ perfil()!.apellidos }}
                         </h1>
                         <span
-                            class="bg-[#f3a1c4] text-white text-[0.7vw] font-bold px-[0.9vw] py-[0.3vw] rounded-full uppercase">
+                            class="bg-[var(--pink-beauty)] text-white text-[0.7vw] font-bold px-[0.9vw] py-[0.3vw] rounded-full uppercase">
                             {{ perfil()!.rolNombre }}
                         </span>
                     </div>
@@ -64,19 +64,19 @@
             <div class="flex gap-[2vw] mt-[2vw] items-start">
 
                 <!-- Menú lateral -->
-                <aside class="w-[17vw] bg-white rounded-[1.5vw] border border-[#f3a1c4] p-[1vw] shrink-0">
+                <aside class="w-[17vw] bg-white rounded-[1.5vw] border border-[var(--pink-beauty)] p-[1vw] shrink-0">
                     <button (click)="setSeccion('datos')"
                         [class]="seccion() === 'datos'
-                            ? 'bg-[#f3a1c4] text-white'
-                            : 'text-[#5b4650] hover:bg-[#fce7f3]'
+                            ? 'bg-[var(--pink-beauty)] text-white'
+                            : 'text-[var(--dark-beauty-text)] hover:bg-[var(--white-beauty)]'
                         "
                         class="block w-full text-left px-[1vw] py-[0.8vw] rounded-xl text-[0.9vw] font-semibold cursor-pointer transition-colors mb-[0.5vw]">
                         Datos personales
                     </button>
                     <button (click)="setSeccion('citas')"
                         [class]="seccion() === 'citas'
-                            ? 'bg-[#f3a1c4] text-white'
-                            : 'text-[#5b4650] hover:bg-[#fce7f3]'
+                            ? 'bg-[var(--pink-beauty)] text-white'
+                            : 'text-[var(--dark-beauty-text)] hover:bg-[var(--white-beauty)]'
                         "
                         class="block w-full text-left px-[1vw] py-[0.8vw] rounded-xl text-[0.9vw] font-semibold cursor-pointer transition-colors mb-[0.5vw]">
                         Mis citas
@@ -84,60 +84,71 @@
                             <span class="ml-[0.5vw] text-[0.7vw] font-bold">{{ citas().length }}</span>
                         }
                     </button>
+                    <button (click)="setSeccion('compras')"
+                        [class]="seccion() === 'compras'
+                            ? 'bg-[var(--pink-beauty)] text-white'
+                            : 'text-[var(--dark-beauty-text)] hover:bg-[var(--white-beauty)]'
+                        "
+                        class="block w-full text-left px-[1vw] py-[0.8vw] rounded-xl text-[0.9vw] font-semibold cursor-pointer transition-colors mb-[0.5vw]">
+                        Mis compras
+                        @if (compras().length > 0) {
+                            <span class="ml-[0.5vw] text-[0.7vw] font-bold">{{ compras().length }}</span>
+                        }
+                    </button>
                     <button (click)="setSeccion('seguridad')"
                         [class]="seccion() === 'seguridad'
-                            ? 'bg-[#f3a1c4] text-white'
-                            : 'text-[#5b4650] hover:bg-[#fce7f3]'
+                            ? 'bg-[var(--pink-beauty)] text-white'
+                            : 'text-[var(--dark-beauty-text)] hover:bg-[var(--white-beauty)]'
                         "
                         class="block w-full text-left px-[1vw] py-[0.8vw] rounded-xl text-[0.9vw] font-semibold cursor-pointer transition-colors">
                         Seguridad
                     </button>
 
                     <button (click)="cerrarSesion()"
-                        class="block w-full text-left px-[1vw] py-[0.8vw] mt-[1vw] rounded-xl text-[0.9vw] font-semibold text-red-600 hover:bg-red-50 cursor-pointer transition-colors border-t border-[#f9d9e8] pt-[1vw]">
+                        class="block w-full text-left px-[1vw] py-[0.8vw] mt-[1vw] rounded-xl text-[0.9vw] font-semibold text-red-600 hover:bg-red-50 cursor-pointer transition-colors border-t border-[var(--pink-beauty)] pt-[1vw]">
                         Cerrar sesión
                     </button>
                 </aside>
 
                 <!-- Panel de contenido -->
-                <section class="flex-1 bg-white rounded-[1.5vw] border border-[#f3a1c4] p-[2vw] min-h-[30vw]">
+                <section class="flex-1 bg-white rounded-[1.5vw] border border-[var(--pink-beauty)] p-[2vw] min-h-[30vw]">
 
                     <!-- ========== DATOS PERSONALES ========== -->
                     @if (seccion() === 'datos') {
-                        <h2 class="text-[1.3vw] font-bold text-[#3a2c31]">Datos personales</h2>
+                        <h2 class="text-[1.3vw] font-bold text-[var(--dark-beauty-text)]">Datos personales</h2>
                         <p class="text-[0.85vw] text-gray-500 mt-[0.3vw]">
                             Esta información se usa para tus citas y compras.
                         </p>
 
                         <div class="grid grid-cols-2 gap-[1.5vw] mt-[1.5vw]">
                             <div>
-                                <label class="block text-[0.8vw] font-semibold text-[#5b4650] mb-[0.4vw]">Nombres</label>
+                                <label class="block text-[0.8vw] font-semibold text-[var(--dark-beauty-text)] mb-[0.4vw]">Nombres</label>
                                 <input [(ngModel)]="form.nombres" type="text"
-                                    class="w-full border border-[#f3a1c4] rounded-xl px-[1vw] py-[0.7vw] text-[0.9vw] outline-none focus:border-[#e278a9]">
+                                    class="w-full border border-[var(--pink-beauty)] rounded-xl px-[1vw] py-[0.7vw] text-[0.9vw] outline-none focus:border-[var(--pink-beauty-hover)]">
                             </div>
                             <div>
-                                <label class="block text-[0.8vw] font-semibold text-[#5b4650] mb-[0.4vw]">Apellidos</label>
+                                <label class="block text-[0.8vw] font-semibold text-[var(--dark-beauty-text)] mb-[0.4vw]">Apellidos</label>
                                 <input [(ngModel)]="form.apellidos" type="text"
-                                    class="w-full border border-[#f3a1c4] rounded-xl px-[1vw] py-[0.7vw] text-[0.9vw] outline-none focus:border-[#e278a9]">
+                                    class="w-full border border-[var(--pink-beauty)] rounded-xl px-[1vw] py-[0.7vw] text-[0.9vw] outline-none focus:border-[var(--pink-beauty-hover)]">
                             </div>
                             <div>
-                                <label class="block text-[0.8vw] font-semibold text-[#5b4650] mb-[0.4vw]">Correo
+                                <label class="block text-[0.8vw] font-semibold text-[var(--dark-beauty-text)] mb-[0.4vw]">Correo
                                     electrónico</label>
                                 <input [(ngModel)]="form.correo" type="email"
-                                    class="w-full border border-[#f3a1c4] rounded-xl px-[1vw] py-[0.7vw] text-[0.9vw] outline-none focus:border-[#e278a9]">
+                                    class="w-full border border-[var(--pink-beauty)] rounded-xl px-[1vw] py-[0.7vw] text-[0.9vw] outline-none focus:border-[var(--pink-beauty-hover)]">
                             </div>
                             <div>
-                                <label class="block text-[0.8vw] font-semibold text-[#5b4650] mb-[0.4vw]">Teléfono</label>
+                                <label class="block text-[0.8vw] font-semibold text-[var(--dark-beauty-text)] mb-[0.4vw]">Teléfono</label>
                                 <input [(ngModel)]="form.telefono" type="tel" maxlength="15"
-                                    class="w-full border border-[#f3a1c4] rounded-xl px-[1vw] py-[0.7vw] text-[0.9vw] outline-none focus:border-[#e278a9]">
+                                    class="w-full border border-[var(--pink-beauty)] rounded-xl px-[1vw] py-[0.7vw] text-[0.9vw] outline-none focus:border-[var(--pink-beauty-hover)]">
                             </div>
 
                             <!-- Información que no se puede editar -->
-                            <div class="col-span-2 pt-[1.2vw] border-t border-[#f9d9e8]">
-                                <p class="text-[0.8vw] font-semibold text-[#5b4650] mb-[0.8vw]">
+                            <div class="col-span-2 pt-[1.2vw] border-t border-[var(--pink-beauty)]">
+                                <p class="text-[0.8vw] font-semibold text-[var(--dark-beauty-text)] mb-[0.8vw]">
                                     Información de la cuenta (solo lectura)
                                 </p>
-                                <div class="grid grid-cols-3 gap-[1vw] text-[0.85vw] text-[#3a2c31]">
+                                <div class="grid grid-cols-3 gap-[1vw] text-[0.85vw] text-[var(--dark-beauty-text)]">
                                     <div>
                                         <span class="block text-[0.75vw] text-gray-400">Usuario</span>
                                         {{ perfil()!.usuario }}
@@ -155,7 +166,7 @@
 
                             <div class="col-span-2 flex justify-end">
                                 <button (click)="guardarPerfil()" [disabled]="guardando()"
-                                    class="bg-[#f3a1c4] hover:bg-[#ff69b4] disabled:opacity-60 transition-colors text-white font-bold text-[0.9vw] px-[2vw] py-[0.8vw] rounded-xl cursor-pointer">
+                                    class="bg-[var(--pink-beauty)] hover:bg-[var(--pink-beauty-hover)] disabled:opacity-60 transition-colors text-white font-bold text-[0.9vw] px-[2vw] py-[0.8vw] rounded-xl cursor-pointer">
                                     {{ guardando() ? 'Guardando...' : 'Guardar cambios' }}
                                 </button>
                             </div>
@@ -164,7 +175,7 @@
 
                     <!-- ========== MIS CITAS ========== -->
                     @else if (seccion() === 'citas') {
-                        <h2 class="text-[1.3vw] font-bold text-[#3a2c31]">Mis citas</h2>
+                        <h2 class="text-[1.3vw] font-bold text-[var(--dark-beauty-text)]">Mis citas</h2>
                         <p class="text-[0.85vw] text-gray-500 mt-[0.3vw]">
                             El estado de tus citas y la opción de cancelarlas.
                         </p>
@@ -173,34 +184,34 @@
                             <div class="text-center py-[5vw] text-gray-400">
                                 <p class="text-[1vw] font-semibold text-gray-500 mb-[1vw]">Todavía no tienes citas</p>
                                 <button (click)="agendar()"
-                                    class="bg-[#f3a1c4] hover:bg-[#ff69b4] transition-colors text-white font-bold text-[0.9vw] px-[2.5vw] py-[0.9vw] rounded-full cursor-pointer">
+                                    class="bg-[var(--pink-beauty)] hover:bg-[var(--pink-beauty-hover)] transition-colors text-white font-bold text-[0.9vw] px-[2.5vw] py-[0.9vw] rounded-full cursor-pointer">
                                     Agendar una cita
                                 </button>
                             </div>
                         } @else {
                             <div class="flex flex-col gap-[1vw] mt-[1.5vw]">
                                 @for (c of citas(); track c.idCita) {
-                                    <div class="border border-[#f9d9e8] rounded-2xl p-[1.2vw] flex items-center gap-[1.5vw]">
+                                    <div class="border border-[var(--pink-beauty)] rounded-2xl p-[1.2vw] flex items-center gap-[1.5vw]">
                                         <!-- Fecha -->
-                                        <div class="bg-[#fce7f3] rounded-xl px-[1vw] py-[0.7vw] text-center min-w-[7vw]">
-                                            <p class="text-[1.2vw] font-bold text-[#e278a9]">
+                                        <div class="bg-[var(--white-beauty)] rounded-xl px-[1vw] py-[0.7vw] text-center min-w-[7vw]">
+                                            <p class="text-[1.2vw] font-bold text-[var(--pink-beauty-hover)]">
                                                 {{ c.fechaHora | date:'dd' }}
                                             </p>
-                                            <p class="text-[0.7vw] text-[#5b4650] uppercase">
+                                            <p class="text-[0.7vw] text-[var(--dark-beauty-text)] uppercase">
                                                 {{ c.fechaHora | date:'MMM' }} · {{ c.fechaHora | date:'HH:mm' }}
                                             </p>
                                         </div>
 
                                         <!-- Detalle -->
                                         <div class="flex-1">
-                                            <p class="text-[0.95vw] font-semibold text-[#3a2c31]">
+                                            <p class="text-[0.95vw] font-semibold text-[var(--dark-beauty-text)]">
                                                 {{ nombresServicios(c) }}
                                             </p>
                                             <p class="text-[0.8vw] text-gray-500 mt-[0.2vw]">
                                                 {{ c.notas ? c.notas : 'Sin notas' }}
                                             </p>
                                             @if (c.total > 0) {
-                                                <p class="text-[0.8vw] font-bold text-[#e278a9] mt-[0.3vw]">
+                                                <p class="text-[0.8vw] font-bold text-[var(--pink-beauty-hover)] mt-[0.3vw]">
                                                     {{ currencyFormat(c.total) }}
                                                 </p>
                                             }
@@ -225,40 +236,121 @@
                         }
                     }
 
+                    @else if (seccion() === 'compras') {
+                        <h2 class="text-[1.3vw] font-bold text-[var(--dark-beauty-text)]">Mis compras</h2>
+                        <p class="text-[0.85vw] text-gray-500 mt-[0.3vw]">Historial de compras realizadas en el portal.</p>
+                        @if (compras().length === 0) {
+                            <div class="text-center py-[5vw] text-gray-400">
+                                <p class="text-[1vw] font-semibold text-gray-500 mb-[1vw]">Aún no tienes compras registradas</p>
+                                <button (click)="irTienda()" class="bg-[var(--pink-beauty)] hover:bg-[var(--pink-beauty-hover)] transition-colors text-white font-bold text-[0.9vw] px-[2.5vw] py-[0.9vw] rounded-full cursor-pointer">Ver productos</button>
+                            </div>
+                        } @else {
+                            <div class="flex flex-col gap-[1vw] mt-[1.5vw]">
+                                @for (v of compras(); track v.idVenta) {
+                                    <div class="border border-[var(--pink-beauty)] rounded-2xl p-[1.2vw]">
+                                        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                                            <div>
+                                                <p class="text-[0.95vw] font-semibold text-[var(--dark-beauty-text)]">Pedido #{{ v.idVenta }}</p>
+                                                <p class="text-[0.75vw] text-gray-500">{{ v.fecha | date:'dd/MM/yyyy HH:mm' }} · {{ metodoCompra(v) }}</p>
+                                            </div>
+                                            <p class="text-[1vw] font-bold text-[var(--pink-beauty-hover)]">{{ currencyFormat(v.total) }}</p>
+                                        </div>
+                                        <div class="space-y-2">
+                                            @for (d of v.detalle; track d.idProducto) {
+                                                <div class="flex justify-between text-[0.8vw] text-[var(--dark-beauty-text)]"><span>{{ d.producto }} · {{ d.medida }} · Cant. {{ d.cantidad }}</span><span>{{ currencyFormat(d.subtotal) }}</span></div>
+                                            }
+                                        </div>
+                                        <div class="mt-3 pt-3 border-t border-[var(--pink-beauty)] text-[0.75vw] text-gray-500 flex flex-wrap gap-4">
+                                            <span>Subtotal: {{ currencyFormat(v.subtotal) }}</span><span>Impuestos: {{ currencyFormat(v.impuestos) }}</span><span>Envío: {{ currencyFormat(v.envio) }}</span>
+                                        </div>
+                                        <button (click)="toggleCompra(v.idVenta)" class="mt-3 inline-flex items-center gap-2 bg-[var(--white-beauty)] border border-[var(--pink-beauty)] text-[var(--dark-beauty-text)] font-bold text-[0.75vw] px-[1vw] py-[0.5vw] rounded-full cursor-pointer hover:bg-[var(--pink-beauty)] hover:text-white transition-colors">
+                                            <img src="/assets/images/receipt.svg" alt="Detalle" class="h-[1vw] w-[1vw]">
+                                            {{ compraExpandida() === v.idVenta ? 'Ver menos' : 'Ver más' }}
+                                        </button>
+
+                                        @if (compraExpandida() === v.idVenta) {
+                                            <div class="mt-4 pt-4 border-t border-[var(--pink-beauty)] space-y-5">
+                                                <div class="bg-[var(--white-beauty)] rounded-2xl p-[1.2vw]">
+                                                    <p class="text-[0.65vw] uppercase tracking-widest text-[var(--dark-beauty-text)] font-semibold mb-[0.4vw]">Estado del envío</p>
+                                                    <div class="flex flex-wrap items-end justify-between gap-3 mb-[1.2vw]">
+                                                        <h3 class="text-[1.1vw] font-bold text-[var(--dark-beauty-text)]">Trayectoria de tu pedido</h3>
+                                                        <div class="bg-white rounded-xl px-[1vw] py-[0.5vw] shadow-sm">
+                                                            <p class="text-[0.65vw] text-gray-500 uppercase tracking-wide">Entrega estimada</p>
+                                                            <p class="text-[0.85vw] font-semibold">{{ formatearFecha(fechaEntrega(v)) }}</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="grid grid-cols-1 md:grid-cols-4 gap-[0.8vw]">
+                                                        <div class="bg-white rounded-xl p-[0.9vw]">
+                                                            <img src="/assets/images/check-circle.svg" alt="Pago confirmado" class="h-[1.6vw] w-[1.6vw] mb-[0.5vw]">
+                                                            <p class="font-bold text-[0.8vw]">Pago confirmado</p><p class="text-[0.65vw] text-gray-500 mt-[0.2vw]">Transacción simulada aprobada.</p>
+                                                        </div>
+                                                        <div class="bg-white rounded-xl p-[0.9vw] shadow-md shadow-[var(--pink-beauty)]/10">
+                                                            <img src="/assets/images/package.svg" alt="Preparación" class="h-[1.6vw] w-[1.6vw] mb-[0.5vw]">
+                                                            <p class="font-bold text-[0.8vw] text-[var(--pink-beauty-hover)]">Preparación</p><p class="text-[0.65vw] text-gray-500 mt-[0.2vw]">Estamos alistando tus productos.</p>
+                                                        </div>
+                                                        <div class="bg-[var(--white-beauty)] rounded-xl p-[0.9vw] border border-[var(--pink-beauty)]">
+                                                            <img src="/assets/images/shipping-truck.svg" alt="En camino" class="h-[1.6vw] w-[1.6vw] mb-[0.5vw]">
+                                                            <p class="font-semibold text-[0.8vw]">En camino</p><p class="text-[0.65vw] text-gray-500 mt-[0.2vw]">Tu pedido saldrá a despacho.</p>
+                                                        </div>
+                                                        <div class="bg-[var(--white-beauty)] rounded-xl p-[0.9vw] border border-[var(--pink-beauty)]">
+                                                            <img src="/assets/images/home-pin.svg" alt="Entregado" class="h-[1.6vw] w-[1.6vw] mb-[0.5vw]">
+                                                            <p class="font-semibold text-[0.8vw]">Entregado</p><p class="text-[0.65vw] text-gray-500 mt-[0.2vw]">Recibe tu pedido en domicilio.</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="grid grid-cols-1 lg:grid-cols-12 gap-[1vw]">
+                                                    <div class="lg:col-span-7 bg-white rounded-2xl p-[1.2vw] border border-[var(--pink-beauty)]">
+                                                        <h4 class="text-[1vw] font-bold mb-[0.8vw]">Resumen de compra</h4>
+                                                        <div class="space-y-[0.6vw]">
+                                                            @for (d of v.detalle; track d.idProducto) {
+                                                                <div class="flex justify-between gap-4 pb-[0.6vw] border-b border-[var(--pink-beauty)]">
+                                                                    <div><p class="text-[0.8vw] font-medium">{{ d.producto }}</p><p class="text-[0.65vw] text-gray-500">{{ d.medida }} · Cant. {{ d.cantidad }}</p></div>
+                                                                    <p class="text-[0.8vw] font-semibold">{{ currencyFormat(d.subtotal) }}</p>
+                                                                </div>
+                                                            }
+                                                        </div>
+                                                        <div class="mt-[0.8vw] space-y-[0.3vw] text-[0.75vw] bg-[var(--white-beauty)] rounded-xl p-[0.9vw]">
+                                                            <div class="flex justify-between"><span>Subtotal</span><span>{{ currencyFormat(v.subtotal) }}</span></div>
+                                                            <div class="flex justify-between"><span>Impuestos (19%)</span><span>{{ currencyFormat(v.impuestos) }}</span></div>
+                                                            <div class="flex justify-between"><span>Envío</span><span>{{ currencyFormat(v.envio) }}</span></div>
+                                                            <div class="flex justify-between pt-[0.5vw] border-t border-[var(--pink-beauty)] font-bold text-[0.85vw]"><span>Total pagado</span><span class="text-[var(--pink-beauty-hover)]">{{ currencyFormat(v.total) }}</span></div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="lg:col-span-5 bg-white rounded-2xl p-[1.2vw] border border-[var(--pink-beauty)] space-y-[0.8vw]">
+                                                        <div>
+                                                            <p class="text-[0.65vw] uppercase tracking-wider text-gray-500 font-semibold">Detalle del pedido</p>
+                                                            <h4 class="text-[1vw] font-bold mt-[0.2vw]">Pedido #{{ v.idVenta }}</h4>
+                                                        </div>
+                                                        <div class="bg-[var(--white-beauty)] rounded-xl p-[0.9vw] text-[0.75vw] space-y-[0.4vw]">
+                                                            <div class="flex justify-between gap-4"><span class="text-gray-500">Fecha</span><span class="text-right">{{ v.fecha | date:'dd/MM/yyyy HH:mm' }}</span></div>
+                                                            <div class="flex justify-between gap-4"><span class="text-gray-500">Método</span><span class="text-right">{{ metodoCompra(v) }}</span></div>
+                                                            <div class="flex justify-between gap-4"><span class="text-gray-500">Código envío</span><span class="text-right font-semibold">{{ codigoEnvio(v) }}</span></div>
+                                                            @if (comprobante(v)) { <div class="flex justify-between gap-4"><span class="text-gray-500">Comprobante</span><span class="text-right">{{ comprobante(v) }}</span></div> }
+                                                        </div>
+                                                        <div class="bg-[var(--white-beauty)] rounded-xl p-[0.9vw] text-[0.75vw] text-gray-600">
+                                                            <p class="font-semibold text-[var(--dark-beauty-text)] mb-[0.2vw]">Estado actual</p>
+                                                            <p>Pago confirmado y pedido en preparación. La entrega estimada es {{ formatearFecha(fechaEntrega(v)) }}.</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+                                }
+                            </div>
+                        }
+                    }
+
                     <!-- ========== SEGURIDAD ========== -->
                     @else {
-                        <h2 class="text-[1.3vw] font-bold text-[#3a2c31]">Seguridad</h2>
-                        <p class="text-[0.85vw] text-gray-500 mt-[0.3vw]">
-                            Cambia tu contraseña. La actual se verifica antes de guardar la nueva.
-                        </p>
-
+                        <h2 class="text-[1.3vw] font-bold text-[var(--dark-beauty-text)]">Seguridad</h2>
+                        <p class="text-[0.85vw] text-gray-500 mt-[0.3vw]">Cambia tu contraseña. La actual se verifica antes de guardar la nueva.</p>
                         <div class="max-w-[28vw] mt-[1.5vw] flex flex-col gap-[1.2vw]">
-                            <div>
-                                <label class="block text-[0.8vw] font-semibold text-[#5b4650] mb-[0.4vw]">Contraseña
-                                    actual</label>
-                                <input [(ngModel)]="passForm.actual" type="password"
-                                    class="w-full border border-[#f3a1c4] rounded-xl px-[1vw] py-[0.7vw] text-[0.9vw] outline-none focus:border-[#e278a9]">
-                            </div>
-                            <div>
-                                <label class="block text-[0.8vw] font-semibold text-[#5b4650] mb-[0.4vw]">Nueva
-                                    contraseña</label>
-                                <input [(ngModel)]="passForm.nueva" type="password"
-                                    class="w-full border border-[#f3a1c4] rounded-xl px-[1vw] py-[0.7vw] text-[0.9vw] outline-none focus:border-[#e278a9]">
-                                <p class="text-[0.7vw] text-gray-400 mt-[0.3vw]">Mínimo 6 caracteres</p>
-                            </div>
-                            <div>
-                                <label class="block text-[0.8vw] font-semibold text-[#5b4650] mb-[0.4vw]">Confirmar
-                                    nueva contraseña</label>
-                                <input [(ngModel)]="passForm.confirmar" type="password"
-                                    class="w-full border border-[#f3a1c4] rounded-xl px-[1vw] py-[0.7vw] text-[0.9vw] outline-none focus:border-[#e278a9]">
-                            </div>
-
-                            <div class="flex justify-end mt-[0.5vw]">
-                                <button (click)="cambiarPassword()" [disabled]="cambiandoPass()"
-                                    class="bg-[#f3a1c4] hover:bg-[#ff69b4] disabled:opacity-60 transition-colors text-white font-bold text-[0.9vw] px-[2vw] py-[0.8vw] rounded-xl cursor-pointer">
-                                    {{ cambiandoPass() ? 'Cambiando...' : 'Cambiar contraseña' }}
-                                </button>
-                            </div>
+                            <div><label class="block text-[0.8vw] font-semibold text-[var(--dark-beauty-text)] mb-[0.4vw]">Contraseña actual</label><input [(ngModel)]="passForm.actual" type="password" class="w-full border border-[var(--pink-beauty)] rounded-xl px-[1vw] py-[0.7vw] text-[0.9vw] outline-none focus:border-[var(--pink-beauty-hover)]"></div>
+                            <div><label class="block text-[0.8vw] font-semibold text-[var(--dark-beauty-text)] mb-[0.4vw]">Nueva contraseña</label><input [(ngModel)]="passForm.nueva" type="password" class="w-full border border-[var(--pink-beauty)] rounded-xl px-[1vw] py-[0.7vw] text-[0.9vw] outline-none focus:border-[var(--pink-beauty-hover)]"><p class="text-[0.7vw] text-gray-400 mt-[0.3vw]">Mínimo 6 caracteres</p></div>
+                            <div><label class="block text-[0.8vw] font-semibold text-[var(--dark-beauty-text)] mb-[0.4vw]">Confirmar nueva contraseña</label><input [(ngModel)]="passForm.confirmar" type="password" class="w-full border border-[var(--pink-beauty)] rounded-xl px-[1vw] py-[0.7vw] text-[0.9vw] outline-none focus:border-[var(--pink-beauty-hover)]"></div>
+                            <div class="flex justify-end mt-[0.5vw]"><button (click)="cambiarPassword()" [disabled]="cambiandoPass()" class="bg-[var(--pink-beauty)] hover:bg-[var(--pink-beauty-hover)] disabled:opacity-60 transition-colors text-white font-bold text-[0.9vw] px-[2vw] py-[0.8vw] rounded-xl cursor-pointer">{{ cambiandoPass() ? 'Cambiando...' : 'Cambiar contraseña' }}</button></div>
                         </div>
                     }
 

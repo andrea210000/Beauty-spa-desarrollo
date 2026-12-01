@@ -2,9 +2,8 @@ import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
 import { SessionService } from '../services/session.service';
 
-// Protege rutas privadas: sin sesión (o con token vencido) manda al login.
-export const authGuard: CanActivateFn = () => {
+export const authGuard: CanActivateFn = (_route, state) => {
   const session = inject(SessionService);
   const router = inject(Router);
-  return session.logueado ? true : router.createUrlTree(['/login']);
+  return session.logueado ? true : router.createUrlTree(['/login'], { queryParams: { returnUrl: state.url } });
 };

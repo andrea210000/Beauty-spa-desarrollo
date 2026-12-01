@@ -22,11 +22,10 @@ export const routes: Routes = [
   { path: 'contact', component: ContactComponent },
   { path: 'services', component: ServicesComponent },
   { path: 'products', component: OurProductsComponent },
-  { path: 'payment', component: PaymentComponent },
+  { path: 'payment', component: PaymentComponent, canActivate: [authGuard] },
   { path: 'login', component: LoginComponent },
   { path: 'register', component: RegisterComponent },
   { path: 'mi-cuenta', component: AccountComponent, canActivate: [authGuard] },
   { path: 'home', component: HomeComponent },
   { path: '**', component: ErrorComponent },
-  
 ];

@@ -73,4 +73,10 @@ export class MenuComponent {
   currencyFormat(valor: number): string {
     return `$${valor.toLocaleString('es-CO')}`;
   }
+
+  irAPago(): void {
+    this.closePopUp();
+    if (this.cartService.items().length === 0) return;
+    this.router.navigate(['/payment']);
+  }
 }
