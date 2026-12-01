@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms'; 
 import { Authservice } from '../../services/authservice';
 import { SessionService } from '../../services/session.service';
@@ -17,6 +17,7 @@ import { MessageService } from 'primeng/api';
 export class LoginComponent {
 
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
   private authservice = inject(Authservice);
   private session = inject(SessionService);
   private messageService = inject(MessageService);
@@ -46,8 +47,9 @@ export class LoginComponent {
       next: (res: any) => {
         this.messageService.add({ severity: 'success', summary: 'Inicio de sesión exitoso', detail: 'Bienvenido de nuevo al santuario', life: 3000 });
         localStorage.setItem('accessToken', res.accessToken);
-        this.session.cargarDesdeToken(); // el menú ya debe saber que hay sesión
-        setTimeout(() => this.router.navigate(['/home']), 1200);
+        this.session.cargarDesdeToken();
+        const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') || '/home';
+        setTimeout(() => this.router.navigateByUrl(returnUrl), 1200);
       },
       error: () => {
         this.messageService.add({ severity: 'error', summary: 'Credenciales incorrectas', detail: 'Verifica tu usuario y contraseña', life: 4000 });
