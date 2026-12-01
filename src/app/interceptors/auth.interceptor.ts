@@ -1,5 +1,6 @@
+import { HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
-import { HttpRequest, HttpHandler, HttpEvent, HttpInterceptor } from '@angular/common/http';
+import { HttpRequest, HttpHandler, HttpEvent } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { tap, catchError } from 'rxjs/operators';
 import { Router } from '@angular/router';
@@ -19,7 +20,6 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
       }),
       catchError((error) => {
         if (error.status === 401) {
-          // token inválido o expirado → limpiar y redirigir al login
           localStorage.removeItem('accessToken');
           const router = inject(Router);
           const msg = inject(MessageService);
