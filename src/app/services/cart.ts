@@ -19,7 +19,7 @@ export class CartService {
   totalItems = computed(() => this.items().reduce((acc, i) => acc + i.cantidad, 0));
   subtotal = computed(() => this.items().reduce((acc, i) => acc + i.producto.precio * i.cantidad, 0));
   impuestos = computed(() => Math.round(this.subtotal() * 0.19));
-  envio = computed(() => (this.items().length > 0 ? 10000 : 0));
+  envio = computed(() => (this.items().length > 0 ? 5000 : 0));
   total = computed(() => this.subtotal() + this.impuestos() + this.envio());
 
   // Agrega el producto; si ya está, suma 1 a la cantidad
