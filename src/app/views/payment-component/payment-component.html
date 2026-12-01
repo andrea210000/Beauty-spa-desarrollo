@@ -5,7 +5,7 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
       <div class="mb-8 text-center">
         <p class="text-xs uppercase tracking-[0.25em] text-[var(--pink-beauty)] font-semibold">Checkout seguro</p>
-        <h1 class="text-3xl sm:text-4xl font-bold mt-2">Finaliza tu compra</h1>
+        <h1 class="text-3xl sm:text-4xl font-bold text-[var(--dark-beauty-text)] mt-2">Finaliza tu compra</h1>
         <p class="text-[var(--dark-beauty-text)] mt-3 max-w-2xl mx-auto">Pago simulado para compra en línea. Tus datos de tarjeta se validan solo en formato y no se almacenan.</p>
       </div>
 
@@ -18,7 +18,7 @@
       } @else {
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <section class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-sm">
-            <h2 class="text-xl font-bold mb-1">Método de pago</h2>
+            <h2 class="text-xl font-bold text-[var(--dark-beauty-text)] mb-1">Método de pago</h2>
             <p class="text-sm text-[var(--dark-beauty-text)] mb-6">Selecciona tarjeta de crédito/débito o transferencia.</p>
 
             @if (cargandoMetodos()) {
@@ -81,7 +81,7 @@
           </section>
 
           <aside class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 shadow-sm lg:sticky lg:top-6">
-            <h2 class="text-xl font-bold mb-5">Resumen del pedido</h2>
+            <h2 class="text-xl font-bold text-[var(--dark-beauty-text)] mb-5">Resumen del pedido</h2>
             <div class="space-y-4 max-h-[22rem] overflow-auto pr-1">
               @for (item of cartService.items(); track item.producto.idProducto) {
                 <div class="flex justify-between gap-4 pb-4 border-b border-[var(--pink-beauty)]">
@@ -97,7 +97,7 @@
               <div class="flex justify-between"><span class="text-[var(--dark-beauty-text)]">Subtotal</span><span>{{ currency(cartService.subtotal()) }}</span></div>
               <div class="flex justify-between"><span class="text-[var(--dark-beauty-text)]">Impuestos (19%)</span><span>{{ currency(cartService.impuestos()) }}</span></div>
               <div class="flex justify-between"><span class="text-[var(--dark-beauty-text)]">Envío</span><span>{{ currency(cartService.envio()) }}</span></div>
-              <div class="flex justify-between pt-3 border-t border-[var(--pink-beauty)] text-base font-bold"><span>Total</span><span class="text-[var(--pink-beauty)]">{{ currency(cartService.total()) }}</span></div>
+              <div class="flex justify-between pt-3 border-t border-[var(--pink-beauty)] text-base font-bold text-[var(--dark-beauty-text)]"><span>Total</span><span class="text-[var(--pink-beauty)]">{{ currency(cartService.total()) }}</span></div>
             </div>
             <button (click)="pagar()" [disabled]="procesando() || cargandoMetodos()" class="mt-6 w-full bg-[var(--pink-beauty)] text-white py-3.5 rounded-full font-semibold hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed">
               {{ procesando() ? 'Procesando pago...' : 'Confirmar pago' }}
@@ -115,7 +115,7 @@
           <div class="absolute -bottom-1 -right-1 w-9 h-9 rounded-full bg-[var(--pink-beauty)] text-white flex items-center justify-center"><img src="/assets/images/check-circle.svg" alt="Confirmado" class="h-5 w-5"></div>
         </div>
         <p class="text-xs uppercase tracking-[0.25em] text-[var(--pink-beauty)] font-semibold mb-3">Transacción exitosa · Beauty Spa</p>
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-4">¡Gracias por tu compra! Tu momento de bienestar está en camino</h1>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[var(--dark-beauty-text)] leading-tight mb-4">¡Gracias por tu compra! Tu momento de bienestar está en camino</h1>
         <p class="text-[var(--dark-beauty-text)] max-w-2xl mx-auto">Tu pedido fue recibido y registrado correctamente. Prepararemos tu envío con cuidado.</p>
       </section>
 
@@ -130,7 +130,7 @@
           </div>
           <div class="bg-[var(--white-beauty)] rounded-2xl px-4 py-3">
             <p class="text-xs text-[var(--dark-beauty-text)]">Código de envío</p>
-            <p class="font-bold tracking-wider">{{ confirmacion()!.codigoEnvio }}</p>
+            <p class="font-bold text-[var(--dark-beauty-text)] tracking-wider">{{ confirmacion()!.codigoEnvio }}</p>
           </div>
         </div>
       </section>
@@ -139,7 +139,7 @@
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
             <p class="text-xs uppercase tracking-widest text-[var(--dark-beauty-text)] font-semibold mb-2">Estado del envío</p>
-            <h2 class="text-2xl font-bold">Trayectoria de tu pedido</h2>
+            <h2 class="text-2xl font-bold text-[var(--dark-beauty-text)]">Trayectoria de tu pedido</h2>
           </div>
           <div class="bg-white rounded-2xl px-5 py-3 shadow-sm">
             <p class="text-xs text-[var(--dark-beauty-text)] uppercase tracking-wide">Entrega estimada</p>
@@ -149,11 +149,11 @@
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div class="bg-white rounded-2xl p-5">
             <div class="w-10 h-10 rounded-full bg-[var(--pink-beauty)] text-white flex items-center justify-center mb-3"><img src="/assets/images/check-circle.svg" alt="Pago confirmado" class="h-5 w-5"></div>
-            <p class="font-bold">Pago confirmado</p><p class="text-xs text-[var(--dark-beauty-text)] mt-1">Transacción simulada aprobada.</p>
+            <p class="font-bold text-[var(--dark-beauty-text)]">Pago confirmado</p><p class="text-xs text-[var(--dark-beauty-text)] mt-1">Transacción simulada aprobada.</p>
           </div>
           <div class="bg-white rounded-2xl p-5 shadow-md shadow-[var(--pink-beauty)]/10">
             <div class="w-10 h-10 rounded-full bg-[var(--pink-beauty-hover)] text-[var(--dark-beauty-text)] flex items-center justify-center mb-3"><img src="/assets/images/package.svg" alt="Preparación" class="h-5 w-5"></div>
-            <p class="font-bold text-[var(--pink-beauty)]">Preparación</p><p class="text-xs text-[var(--dark-beauty-text)] mt-1">Estamos alistando tus productos.</p>
+            <p class="font-bold text-[var(--dark-beauty-text)] text-[var(--pink-beauty)]">Preparación</p><p class="text-xs text-[var(--dark-beauty-text)] mt-1">Estamos alistando tus productos.</p>
           </div>
           <div class="bg-[var(--white-beauty)] rounded-2xl p-5">
             <div class="w-10 h-10 rounded-full bg-[#e9e8e7] text-[var(--dark-beauty-text)] flex items-center justify-center mb-3"><img src="/assets/images/shipping-truck.svg" alt="En camino" class="h-5 w-5"></div>
@@ -168,7 +168,7 @@
 
       <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8">
         <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-sm">
-          <h2 class="text-2xl font-bold mb-5">Resumen de compra</h2>
+          <h2 class="text-2xl font-bold text-[var(--dark-beauty-text)] mb-5">Resumen de compra</h2>
           <div class="space-y-4">
             @for (item of confirmacion()!.items; track item.nombre) {
               <div class="flex justify-between gap-4 pb-4 border-b border-[var(--pink-beauty)]">
@@ -184,13 +184,13 @@
             <div class="flex justify-between"><span>Subtotal</span><span>{{ currency(confirmacion()!.subtotal) }}</span></div>
             <div class="flex justify-between"><span>Impuestos (19%)</span><span>{{ currency(confirmacion()!.impuestos) }}</span></div>
             <div class="flex justify-between"><span>Envío</span><span>{{ currency(confirmacion()!.envio) }}</span></div>
-            <div class="flex justify-between pt-3 border-t border-[var(--pink-beauty)] text-base font-bold"><span>Total pagado</span><span class="text-[var(--pink-beauty)]">{{ currency(confirmacion()!.total) }}</span></div>
+            <div class="flex justify-between pt-3 border-t border-[var(--pink-beauty)] text-base font-bold text-[var(--dark-beauty-text)]"><span>Total pagado</span><span class="text-[var(--pink-beauty)]">{{ currency(confirmacion()!.total) }}</span></div>
           </div>
         </div>
         <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 shadow-sm space-y-5">
           <div>
             <p class="text-xs uppercase tracking-wider text-[var(--dark-beauty-text)] font-semibold">Detalle del pedido</p>
-            <h3 class="text-lg font-bold mt-1">Pedido #{{ confirmacion()!.idVenta }}</h3>
+            <h3 class="text-lg font-bold text-[var(--dark-beauty-text)] mt-1">Pedido #{{ confirmacion()!.idVenta }}</h3>
           </div>
           <div class="bg-[var(--white-beauty)] rounded-2xl p-4 text-sm space-y-2">
             <div class="flex justify-between gap-4"><span class="text-[var(--dark-beauty-text)]">Fecha</span><span class="text-right">{{ confirmacion()!.fecha | date:'dd/MM/yyyy HH:mm' }}</span></div>
@@ -221,7 +221,7 @@
       <div class="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4" (click)="cerrarRecibo()">
         <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl" (click)="$event.stopPropagation()">
           <div class="flex justify-between items-start mb-6">
-            <div><p class="text-xs uppercase tracking-wider text-[var(--pink-beauty)] font-semibold">Recibo digital</p><h3 class="text-2xl font-bold">Pedido #{{ confirmacion()!.idVenta }}</h3></div>
+            <div><p class="text-xs uppercase tracking-wider text-[var(--pink-beauty)] font-semibold">Recibo digital</p><h3 class="text-2xl font-bold text-[var(--dark-beauty-text)]">Pedido #{{ confirmacion()!.idVenta }}</h3></div>
             <button (click)="cerrarRecibo()" class="text-[var(--dark-beauty-text)] hover:text-[var(--pink-beauty)]"><img src="/assets/images/close-button.png" alt="Cerrar" class="h-5 w-5"></button>
           </div>
           <div class="text-sm space-y-2 mb-5">
@@ -240,7 +240,7 @@
             <div class="flex justify-between"><span>Subtotal</span><span>{{ currency(confirmacion()!.subtotal) }}</span></div>
             <div class="flex justify-between"><span>Impuestos</span><span>{{ currency(confirmacion()!.impuestos) }}</span></div>
             <div class="flex justify-between"><span>Envío</span><span>{{ currency(confirmacion()!.envio) }}</span></div>
-            <div class="flex justify-between font-bold text-base pt-2"><span>Total</span><span class="text-[var(--pink-beauty)]">{{ currency(confirmacion()!.total) }}</span></div>
+            <div class="flex justify-between font-bold text-[var(--dark-beauty-text)] text-base pt-2"><span>Total</span><span class="text-[var(--pink-beauty)]">{{ currency(confirmacion()!.total) }}</span></div>
           </div>
         </div>
       </div>
@@ -250,7 +250,7 @@
       <div class="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4" (click)="cerrarRefund()">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl" (click)="$event.stopPropagation()">
           <p class="text-xs uppercase tracking-wider text-[var(--pink-beauty)] font-semibold mb-1">Solicitud simulada</p>
-          <h3 class="text-2xl font-bold mb-3">Reembolso / cancelación</h3>
+          <h3 class="text-2xl font-bold text-[var(--dark-beauty-text)] mb-3">Reembolso / cancelación</h3>
           <p class="text-sm text-[var(--dark-beauty-text)] mb-6">Esta acción es una fachada por ahora. No se ejecuta un reembolso real, pero registraremos tu solicitud en la interfaz.</p>
           <div class="flex gap-3 justify-end">
             <button (click)="cerrarRefund()" class="px-5 py-3 rounded-full bg-[var(--white-beauty)] font-semibold text-sm">Mantener pedido</button>
