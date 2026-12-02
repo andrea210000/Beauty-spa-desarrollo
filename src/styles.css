@@ -234,4 +234,4 @@ mat-form-field {
 .hover\:bg-\[\#ff69b4\]:hover, .hover\:bg-\[\#f3a1c4\]:hover, .hover\:bg-\[var\(--pink-beauty-hover\)\]:hover { background-color: var(--color-brand-berryHover) !important; color:#fff !important; }
 .text-\[var\(--dark-beauty-text\)\] { color: var(--color-brand-charcoal) !important; }
 button.bg-brand-berry, a.bg-brand-berry { color: #fff; }
-@media (prefers-reduced-motion: reduce) { .reveal-on-scroll, .animate-slide { animation:none !important; transition:none !important; transform:none !important; opacity:1 !important; } }
+@media (prefers-reduced-motion: reduce) { .reveal-on-scroll { animation:none !important; transition:none !important; transform:none !important; opacity:1 !important; } }

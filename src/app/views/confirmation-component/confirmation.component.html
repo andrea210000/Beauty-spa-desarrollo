@@ -25,7 +25,7 @@
 
       <div class="mt-8 bg-brand-petal rounded-2xl p-5 sm:p-6 border border-brand-border/70 space-y-4">
         <div class="flex items-center justify-between pb-3.5 border-b border-brand-border/60 text-xs sm:text-sm">
-          <div><span class="text-brand-muted text-xs block">N?mero de Cita</span><span class="font-mono font-medium text-brand-charcoal tracking-wider text-sm">#CIT-{{ c.idCita }}</span></div>
+          <div><span class="text-brand-muted text-xs block">Número de Cita</span><span class="font-mono font-medium text-brand-charcoal tracking-wider text-sm">#CIT-{{ c.idCita }}</span></div>
           <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium" [ngClass]="esOnline ? 'bg-[#EBF7EE] text-[#1E7E34] border border-[#C3E6CB]' : 'bg-amber-50 text-amber-700 border border-amber-200'">
             <span class="w-1.5 h-1.5 rounded-full mr-1.5" [ngClass]="esOnline ? 'bg-[#28A745]' : 'bg-amber-500'"></span>{{ c.estadoNombre }}
           </span>
