@@ -13,8 +13,8 @@
             <a class="cursor-pointer" (click)="navigateTo('products')">Productos</a>
             <a class="cursor-pointer" (click)="navigateTo('about-us')">Nosotros</a>
             <a class="cursor-pointer" (click)="navigateTo('contact')">Contactanos</a>
-            <a class="cursor-pointer" *ngIf="session.rol() === '1'" href="https://beauty-spa-admin.vercel.app/login" target="_blank">Admin</a>
             <a class="cursor-pointer" (click)="navigateTo('location')">Ubicanos</a>
+            <a class="cursor-pointer" *ngIf="session.rol() === '1'" href="https://beauty-spa-admin.vercel.app/login" target="_blank">Admin</a>
         </nav>
         <!-- Esta es la seccion de botones e interacciones (login, carrito, redes sociales) -->
         <div class="flex items-center justify-center">
