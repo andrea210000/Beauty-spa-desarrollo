@@ -1,74 +1,148 @@
 <div class="min-h-screen w-full bg-brand-petal font-sans text-brand-charcoal">
+
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 pb-16 pt-10 sm:pt-14">
+
     <p-toast position="top-right"></p-toast>
+
     <header class="mb-12 text-center">
+
       <p class="text-xs font-semibold tracking-[0.25em] text-brand-berry uppercase">Beauty Spa</p>
+
       <h1 class="mt-3 font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold">Nuestros servicios</h1>
+
       <p class="mx-auto mt-4 max-w-3xl text-sm sm:text-base leading-relaxed text-brand-muted">Descubre una amplia gama de tratamientos diseñados para realzar tu bienestar y belleza natural.</p>
+
     </header>
 
+
+
     @if (cargando()) { <p class="py-10 text-center text-sm text-brand-muted">Cargando servicios...</p> }
+
     @else {
+
       <div class="space-y-14">
+
         @for (cat of categorias(); track cat.nombre) {
+
           <section>
+
             <div class="mb-6 flex items-center gap-3"><span class="h-8 w-1 rounded-full bg-brand-berry"></span><h2 class="font-serif text-2xl sm:text-3xl font-semibold">{{ cat.nombre }}</h2></div>
+
             <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
+
               @for (s of cat.servicios; track s.idServicios) {
+
                 <article class="group flex h-full flex-col overflow-hidden rounded-3xl bg-white border border-brand-border/60 shadow-soft-card hover:-translate-y-1.5 hover:shadow-xl transition-all duration-300">
+
                   <img [src]="imagenDe(s)" [alt]="s.nombre" class="h-56 w-full object-cover group-hover:scale-[1.03] transition-transform duration-500">
+
                   <div class="flex flex-1 flex-col p-6">
+
                     <div class="flex items-start justify-between gap-3">
+
                       <h3 class="font-serif text-xl font-semibold leading-tight">{{ s.nombre }}</h3>
-                      @if (resumenDe(s.idServicios); as r) { <div class="text-right shrink-0"><div class="text-amber-500 text-sm leading-none">@for (st of estrellas(r.promedio); track $index){<span>{{st?'?':'?'}}</span>}</div><p class="text-[11px] text-brand-muted mt-1">{{r.promedio | number:'1.1-1'}} ({{r.total}})</p></div> }
+
+                      @if (resumenDe(s.idServicios); as r) { <div class="text-right shrink-0"><div class="text-amber-500 text-sm leading-none">@for (st of estrellas(r.promedio); track $index){<span>{{st?'★':'☆'}}</span>}</div><p class="text-[11px] text-brand-muted mt-1">{{r.promedio | number:'1.1-1'}} ({{r.total}})</p></div> }
+
                     </div>
+
                     <p class="mt-3 flex-1 text-sm leading-relaxed text-brand-muted">{{ s.descripcion }}</p>
+
                     <div class="mt-5 flex items-center justify-between gap-3"><span class="text-lg font-bold text-brand-berry">{{ s.costo | currency:'COP':'symbol':'1.0-0' }}</span><span class="text-xs text-brand-muted">{{ s.duracionMinutos }} min</span></div>
+
                     <div class="mt-5 grid grid-cols-2 gap-3">
+
                       <button (click)="agendar(s.idServicios)" class="cursor-pointer rounded-full bg-brand-berry py-2.5 text-sm font-semibold text-white hover:bg-brand-berryHover transition-colors">Agendar</button>
-                      <button (click)="cargarResenas(s.idServicios)" class="cursor-pointer rounded-full border border-brand-berry py-2.5 text-sm font-semibold text-brand-berry hover:bg-brand-roseSoft transition-colors">Ver rese?as</button>
+
+                      <button (click)="cargarResenas(s.idServicios)" class="cursor-pointer rounded-full border border-brand-berry py-2.5 text-sm font-semibold text-brand-berry hover:bg-brand-roseSoft transition-colors">Ver reseñas</button>
+
                     </div>
+
                   </div>
+
                 </article>
+
               }
+
             </div>
+
           </section>
+
         }
+
       </div>
 
-      <section class="mt-16 bg-white border border-brand-border/60 rounded-3xl shadow-soft-card p-6 sm:p-8">
+
+
+      <section id="resenas-servicios" class="mt-16 bg-white border border-brand-border/60 rounded-3xl shadow-soft-card p-6 sm:p-8 scroll-mt-24">
+
         <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-6">
-          <div><p class="text-xs uppercase tracking-[0.2em] text-brand-berry font-semibold mb-2">Opiniones reales</p><h2 class="font-serif text-2xl sm:text-3xl font-semibold">?Qu? dicen nuestros clientes?</h2></div>
+
+          <div><p class="text-xs uppercase tracking-[0.2em] text-brand-berry font-semibold mb-2">Opiniones reales</p><h2 class="font-serif text-2xl sm:text-3xl font-semibold">¿Qué dicen nuestros clientes?</h2></div>
+
           <div class="w-full md:w-72">
+
             <label class="block text-sm font-medium mb-1">Servicio</label>
+
             <select class="w-full rounded-xl border border-brand-border px-4 py-2.5 bg-white" [ngModel]="servicioSeleccionado()" (ngModelChange)="cargarResenas($event)">
+
               @for (cat of categorias(); track cat.nombre) { @for (s of cat.servicios; track s.idServicios) { <option [ngValue]="s.idServicios">{{ s.nombre }}</option> } }
+
             </select>
+
           </div>
+
         </div>
+
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
           <div class="lg:col-span-5 bg-brand-petal rounded-2xl p-5 border border-brand-border/60">
-            <p class="font-semibold mb-3">Deja tu rese?a</p>
-            @if (!session.logueado) { <p class="text-sm text-brand-muted">Inicia sesi?n para calificar y comentar un servicio.</p> }
+
+            <p class="font-semibold mb-3">Deja tu reseña</p>
+
+            @if (!session.logueado) { <p class="text-sm text-brand-muted">Inicia sesión para calificar y comentar un servicio.</p> }
+
             @else {
+
               <label class="block text-sm font-medium mb-1">Calificación</label>
-              <div class="flex gap-1 mb-4">@for (i of [1,2,3,4,5]; track i) { <button type="button" class="text-2xl leading-none cursor-pointer" [class.text-amber-500]="i <= calificacion()" [class.text-gray-300]="i > calificacion()" (click)="calificacion.set(i)">?</button> }</div>
+
+              <div class="flex gap-1 mb-4">@for (i of [1,2,3,4,5]; track i) { <button type="button" class="text-2xl leading-none cursor-pointer" [class.text-amber-500]="i <= calificacion()" [class.text-gray-300]="i > calificacion()" (click)="calificacion.set(i)">★</button> }</div>
+
               <label class="block text-sm font-medium mb-1">Comentario</label>
-              <textarea rows="4" class="w-full rounded-xl border border-brand-border px-4 py-3 resize-none" [ngModel]="comentario()" (ngModelChange)="comentario.set($event)" placeholder="Cu?ntanos tu experiencia..."></textarea>
-              <button (click)="enviarResena()" [disabled]="enviando()" class="mt-4 w-full rounded-full bg-brand-berry text-white font-semibold py-3 hover:bg-brand-berryHover disabled:opacity-60 cursor-pointer">{{ enviando() ? 'Enviando...' : 'Publicar rese?a' }}</button>
+
+              <textarea rows="4" class="w-full rounded-xl border border-brand-border px-4 py-3 resize-none" [ngModel]="comentario()" (ngModelChange)="comentario.set($event)" placeholder="Cuéntanos tu experiencia..."></textarea>
+
+              <button (click)="enviarResena()" [disabled]="enviando()" class="mt-4 w-full rounded-full bg-brand-berry text-white font-semibold py-3 hover:bg-brand-berryHover disabled:opacity-60 cursor-pointer">{{ enviando() ? 'Enviando...' : 'Publicar reseña' }}</button>
+
             }
+
           </div>
+
           <div class="lg:col-span-7 space-y-4 max-h-[420px] overflow-y-auto pr-1">
+
             @if (resenas().length === 0) { <p class="text-sm text-brand-muted">Este servicio aún no tiene reseñas. ¡Sé la primera persona en opinar!</p> }
+
             @else { @for (r of resenas(); track r.idResena) {
+
               <article class="border border-brand-border/60 rounded-2xl p-4">
-                <div class="flex items-center justify-between gap-3 mb-2"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-brand-roseSoft text-brand-berry font-bold text-xs flex items-center justify-center">{{r.iniciales}}</div><div><p class="text-sm font-semibold">{{r.nombreCliente}}</p><p class="text-xs text-brand-muted">{{r.fecha | date:'dd/MM/yyyy'}}</p></div></div><div class="text-amber-500 text-sm leading-none">@for (st of estrellas(r.calificacion); track $index){<span>{{st?'?':'?'}}</span>}</div></div>
+
+                <div class="flex items-center justify-between gap-3 mb-2"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-brand-roseSoft text-brand-berry font-bold text-xs flex items-center justify-center">{{r.iniciales}}</div><div><p class="text-sm font-semibold">{{r.nombreCliente}}</p><p class="text-xs text-brand-muted">{{r.fecha | date:'dd/MM/yyyy'}}</p></div></div><div class="text-amber-500 text-sm leading-none">@for (st of estrellas(r.calificacion); track $index){<span>{{st?'★':'☆'}}</span>}</div></div>
+
                 <p class="text-sm text-brand-muted leading-relaxed">{{r.comentario}}</p>
+
               </article>
+
             } }
+
           </div>
+
         </div>
+
       </section>
+
     }
+
   </div>
+
 </div>
+

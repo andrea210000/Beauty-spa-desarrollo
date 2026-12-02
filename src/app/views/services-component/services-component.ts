@@ -76,4 +76,8 @@ export class ServicesComponent implements OnInit {
       complete: () => this.enviando.set(false)
     });
   }
+  scrollToReviews(): void {
+    const id = 'resenas-servicios';
+    setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+  }
 }
