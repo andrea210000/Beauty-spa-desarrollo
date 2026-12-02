@@ -10,6 +10,7 @@ import {ServicesComponent} from './views/services-component/services-component';
 import { OurProductsComponent } from './views/our-products-component/our-products-component';
 import { LoginComponent } from './views/login-component/login-component';
 import { RegisterComponent } from './views/register-component/register-component';
+import { AdminComponent } from './views/admin-component/admin-component';
 import { AccountComponent } from './views/account-component/account-component';
 import { authGuard } from './guards/auth.guard';
 
@@ -26,6 +27,7 @@ export const routes: Routes = [
   { path: 'login', component: LoginComponent },
   { path: 'register', component: RegisterComponent },
   { path: 'mi-cuenta', component: AccountComponent, canActivate: [authGuard] },
+  { path: 'admin', component: AdminComponent, canActivate: [authGuard] },
   { path: 'home', component: HomeComponent },
   { path: '**', component: ErrorComponent },
 ];
