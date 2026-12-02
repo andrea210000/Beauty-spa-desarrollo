@@ -36,6 +36,7 @@ export class ScheduleComponent implements OnInit {
   selectedTime: string = '';
   selectedServicioIds: number[] = [];
   notas: string = '';
+  selectedMetodoPago = 8; // 8 = Pago en línea, 9 = Cancelación presencial
 
   // Controla si el usuario no está logueado
   sinSesion = signal(false);
@@ -145,7 +146,12 @@ export class ScheduleComponent implements OnInit {
 
     this.enviando.set(true);
     this.citaService
-      .crearCita({ fechaHora, idServicios: [...this.selectedServicioIds], notas: this.notas || null })
+      .crearCita({
+        fechaHora,
+        idServicios: [...this.selectedServicioIds],
+        notas: this.notas || null,
+        IdMetodoPago: this.selectedMetodoPago
+      })
       .subscribe({
         next: (res) => {
           this.messageService.add({ severity: 'success', summary: '¡Cita agendada!', detail: `N° ${res.idCita} registrada. Te esperamos.`, life: 4000 });

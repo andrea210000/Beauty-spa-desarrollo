@@ -26,6 +26,7 @@ export interface CitaCreatePayload {
   fechaHora: string;      // formato local: 2026-09-25T15:30:00
   idServicios: number[];
   notas?: string | null;
+  IdMetodoPago?: number; // 8 = Pago en línea, 9 = Cancelación presencial
 }
 
 @Injectable({ providedIn: 'root' })

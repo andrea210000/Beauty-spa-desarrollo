@@ -78,6 +78,21 @@
           class="border p-2 rounded-[7px] border-[var(--pink-beauty)] text-[0.85vw] w-full resize-none"></textarea>
       </div>
 
+      <!-- Selector de método de pago -->
+      <div class="text-left flex flex-col mt-3">
+        <p class="text-[0.9vw] pb-[0.4vw] font-semibold">Método de pago</p>
+        <div class="flex gap-4">
+          <label class="flex items-center gap-2">
+            <input type="radio" name="metodoPago" value="8" [(ngModel)]="selectedMetodoPago" class="accent-[#f9b9d9]">
+            Pago en línea
+          </label>
+          <label class="flex items-center gap-2">
+            <input type="radio" name="metodoPago" value="9" [(ngModel)]="selectedMetodoPago" class="accent-[#f9b9d9]">
+            Cancelación presencial
+          </label>
+        </div>
+      </div>
+
       <!-- Botón -->
       <button
         (click)="agendar()"
