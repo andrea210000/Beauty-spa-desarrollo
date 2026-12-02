@@ -1,87 +1,59 @@
-import { Component, ElementRef,  ViewChildren, AfterViewInit, QueryList, } from '@angular/core';
-import { Router } from '@angular/router';
-import { A11yModule } from "@angular/cdk/a11y";
+import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChildren, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
-
+import { Router } from '@angular/router';
+import { Resena, ResenaService, ResumenResenas } from '../../services/resena.service';
 
 @Component({
   selector: 'app-home-component',
-  imports: [A11yModule, CommonModule],
+  standalone: true,
+  imports: [CommonModule],
   templateUrl: './home-component.html',
   styleUrl: './home-component.css',
 })
-export class HomeComponent implements AfterViewInit {
-  constructor(private router: Router) { }
-
-  navigateTo(path: string): void {
-    this.router.navigate([path]);
-  }
+export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
+  private router = inject(Router);
+  private resenaService = inject(ResenaService);
+  @ViewChildren('homeVideo') videos!: QueryList<ElementRef<HTMLVideoElement>>;
+  private observer?: IntersectionObserver;
 
   productosDestacados = [
-    { nombre: 'Crema Hidratante', imagen: '/assets/images/cream.jpg', descripcion: 'Hidratación profunda para una piel radiante.' },
-    { nombre: 'Exfoliante Suave', imagen: '/assets/images/exfoliant.jpg', descripcion: 'Elimina células y renueva tu piel.' },
-    { nombre: 'Aceite Corporal Nutritivo', imagen: '/assets/images/oil.jpg', descripcion: 'Nutrición intensa para un cuerpo y piel suave.' },
+    { nombre: 'Crema Hidratante', imagen: '/assets/images/cream.jpg', descripcion: 'Hidrataci?n profunda para una piel radiante.' },
+    { nombre: 'Exfoliante Suave', imagen: '/assets/images/exfoliant.jpg', descripcion: 'Elimina c?lulas y renueva tu piel.' },
+    { nombre: 'Aceite Corporal Nutritivo', imagen: '/assets/images/oil.jpg', descripcion: 'Nutrici?n intensa para un cuerpo y piel suave.' },
     { nombre: 'Mascarilla Capilar', imagen: '/assets/images/hair-mask.jpg', descripcion: 'Restaura el brillo y la suavidad de tu cabello.' },
-    { nombre: 'Sérum Rejuvenecedor', imagen: '/assets/images/serum.jpg', descripcion: 'Revitaliza tu piel y devuelve su luminosidad natural.' },
-    { nombre: 'Tónico Facial', imagen: '/assets/images/facial-toner.jpg', descripcion: 'Tonifica tu piel y mantiene su frescura todo el día.' },
+    { nombre: 'S?rum Rejuvenecedor', imagen: '/assets/images/serum.jpg', descripcion: 'Revitaliza tu piel y devuelve su luminosidad natural.' },
+    { nombre: 'T?nico Facial', imagen: '/assets/images/facial-toner.jpg', descripcion: 'Tonifica tu piel y mantiene su frescura todo el d?a.' },
     { nombre: 'Gel de Ducha', imagen: '/assets/images/shower-gel.jpg', descripcion: 'Limpia suavemente y relaja tus sentidos.' },
     { nombre: 'Aceite Esencial', imagen: '/assets/images/essential-oil.jpg', descripcion: 'Calma la mente y equilibra tus emociones.' },
-    { nombre: 'Bálsamo Labial Natural', imagen: '/assets/images/lip-balm.jpg', descripcion: 'Hidrata y protege tus labios al instante.' },
+    { nombre: 'B?lsamo Labial Natural', imagen: '/assets/images/lip-balm.jpg', descripcion: 'Hidrata y protege tus labios al instante.' },
     { nombre: 'Crema de Manos', imagen: '/assets/images/hand-cream.jpg', descripcion: 'Suaviza y repara la piel seca de tus manos.' },
     { nombre: 'Aceite Esencial Capilar', imagen: '/assets/images/aceite-capilar.jpg', descripcion: 'Nutre el cabello en profundidad y evita la sequedad.' },
-    { nombre: 'Sérum Rejuvenecedor Capilar', imagen: '/assets/images/serum-capilar.jpg', descripcion: 'Repara y fortalece el cabello dañado.' },
+    { nombre: 'S?rum Rejuvenecedor Capilar', imagen: '/assets/images/serum-capilar.jpg', descripcion: 'Repara y fortalece el cabello da?ado.' },
     { nombre: 'Aceite Natural para Puntas', imagen: '/assets/images/mascarilla-capilar.jpg', descripcion: 'Hidrata las puntas y evita las puntas abiertas.' },
-    { nombre: 'Crema Hidratante Multiuso', imagen: '/assets/images/crema-multi.jpg', descripcion: 'Hidratación versátil para cuerpo y rostro.' },
-    { nombre: 'Aceite Corporal Aromático', imagen: '/assets/images/aceite-corpo.jpg', descripcion: 'Aromaterapia relajante para el cuerpo.' },
-    { nombre: 'Tónico Facial Refrescante', imagen: '/assets/images/tonico-facial.jpg', descripcion: 'Refresca y tonifica la piel del rostro.' },
-    { nombre: 'Sérum Iluminador', imagen: '/assets/images/serum-ilum.jpg', descripcion: 'Ilumina y unifica el tono de tu piel.' },
+    { nombre: 'Crema Hidratante Multiuso', imagen: '/assets/images/crema-multi.jpg', descripcion: 'Hidrataci?n vers?til para cuerpo y rostro.' },
+    { nombre: 'Aceite Corporal Arom?tico', imagen: '/assets/images/aceite-corpo.jpg', descripcion: 'Aromaterapia relajante para el cuerpo.' },
+    { nombre: 'T?nico Facial Refrescante', imagen: '/assets/images/tonico-facial.jpg', descripcion: 'Refresca y tonifica la piel del rostro.' },
+    { nombre: 'S?rum Iluminador', imagen: '/assets/images/serum-ilum.jpg', descripcion: 'Ilumina y unifica el tono de tu piel.' },
   ];
-  
 
-  @ViewChildren('track') track!: QueryList<ElementRef<HTMLDivElement>>;
-  @ViewChildren('videosa') videos!: QueryList<ElementRef<HTMLVideoElement>>;
+  resenas = signal<Resena[]>([]);
+  resumen = signal<ResumenResenas>({ promedioGeneral: 0, total: 0, servicios: [], productos: [] });
+  cargandoResenas = signal(true);
 
-  currentTranslate = 0;
-
-  ngAfterViewInit() {
-    setTimeout(() => {
-      this.cloneSlides();
-      this.startCarousel();
-      this.videos.forEach(video => {
-        video.nativeElement.muted = true;
-        video.nativeElement.play().catch(() => {});
-      });
-    });
+  ngOnInit(): void {
+    this.resenaService.obtenerRecientes(3).subscribe({ next: r => this.resenas.set(r), error: () => this.resenas.set([]), complete: () => this.cargandoResenas.set(false) });
+    this.resenaService.obtenerResumen().subscribe({ next: r => this.resumen.set(r), error: () => {} });
   }
 
-  
-  cloneSlides() {
-    const trackEl = this.track.first?.nativeElement;
-    if (!trackEl) return;
-
-    const slides = Array.from(trackEl.children);
-    slides.forEach(slide => {
-      const clone = (slide as Element).cloneNode(true);
-      trackEl.appendChild(clone);
-    });
+  ngAfterViewInit(): void {
+    this.videos.forEach(v => { v.nativeElement.muted = true; v.nativeElement.play().catch(() => {}); });
+    this.observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); this.observer?.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal-on-scroll').forEach(el => this.observer?.observe(el));
   }
 
-  startCarousel() {
-    const trackEl = this.track.first?.nativeElement;
-    if (!trackEl) return;
-    const slideWidth = trackEl.firstElementChild?.clientWidth || 0;
-    const gap = window.innerWidth * 0.015;
-
-    setInterval(() => {
-      this.currentTranslate -= (slideWidth + gap) / 20; // velocidad
-
-      if (Math.abs(this.currentTranslate) >= trackEl.scrollWidth / 2) {
-        this.currentTranslate = 0; // reinicia
-      }
-      trackEl.style.transform = `translateX(${this.currentTranslate}px)`;
-    }, 50);
-
-  }
-
+  ngOnDestroy(): void { this.observer?.disconnect(); }
+  navigateTo(path: string): void { this.router.navigate([path]); }
+  estrellas(n: number): number[] { return [1,2,3,4,5].map(i => i <= Math.round(n) ? 1 : 0); }
 }

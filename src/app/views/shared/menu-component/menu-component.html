@@ -1,177 +1,112 @@
-<!-- Componente de MenÃº HTML -->
-<div class="bg-[var(--white-beauty)] p-[0.5vw] pl-[1.5vw] pr-[1.5vw] font-['Nunito Sans']">
-    <div class="flex justify-between items-center">
-        <div class="flex items-center">
-            <img class="h-[3vw] cursor-pointer" (click)="navigateTo('')" src="/assets/images/icon_2-removebg.png"
-                alt="logo Beauty Spa">
-            <a class="text-[1vw] font-semibold">Beauty Spa</a>
-        </div>
-        <!-- Esta es la seccion de navegacion con sus rutas -->
-        <nav class="flex gap-[2vw] text-[0.9vw] pr-[2vw]">
-            <a class="cursor-pointer" (click)="navigateTo('')">Inicio</a>
-            <a class="cursor-pointer" (click)="navigateTo('services')">Servicios</a>
-            <a class="cursor-pointer" (click)="navigateTo('products')">Productos</a>
-            <a class="cursor-pointer" (click)="navigateTo('about-us')">Nosotros</a>
-            <a class="cursor-pointer" (click)="navigateTo('contact')">Contactanos</a>
-            <a class="cursor-pointer" (click)="navigateTo('location')">Ubicanos</a>
-            <a class="cursor-pointer" *ngIf="session.rol() === '1'" href="https://beauty-spa-admin.vercel.app/login" target="_blank">Admin</a>
-        </nav>
-        <!-- Esta es la seccion de botones e interacciones (login, carrito, redes sociales) -->
-        <div class="flex items-center justify-center">
-            <div class="flex items-center justify-center">
-                <button class="mr-[1vw]">
-                    <a class="h-[2.3vw] cursor-pointer" href="https://www.instagram.com/projectbeautyspa081/"
-                        alt="logo Beauty Spa">
-                        <img class="h-[2.3vw] cursor-pointer" src="/assets/images/Insta-icon.png" alt="Instagram">
+<header class="sticky top-0 z-50 w-full bg-brand-petal/95 backdrop-blur-md border-b border-brand-border/80 font-sans text-brand-charcoal">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-20 flex items-center justify-between gap-4">
+    <a class="flex items-center gap-3 cursor-pointer shrink-0" (click)="navigateTo('')">
+      <img class="h-10 w-10 object-contain" src="/assets/images/icon_2-removebg.png" alt="Beauty Spa">
+      <span class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-brand-charcoal">Beauty Spa</span>
+    </a>
 
-                    </a>
-                </button>
-                @if (session.logueado) {
-                    <!-- Sesión iniciada: saludo + menú de cuenta -->
-                    <div class="relative mr-[1vw]">
-                        <button class="flex items-center gap-[0.4vw] cursor-pointer" (click)="toggleUserMenu()">
-                            <img class="h-[2.5vw]" src="/assets/images/account-icon.png" alt="Mi cuenta">
-                            <span class="text-[0.9vw] font-semibold whitespace-nowrap">Hola, {{ session.usuario() }}</span>
-                        </button>
-                        @if (showUserMenu) {
-                            <div class="fixed inset-0 z-40" (click)="closeUserMenu()"></div>
-                            <div
-                                class="absolute right-0 top-[3.2vw] w-[9.5vw] bg-white border border-[var(--pink-beauty)] rounded-xl shadow-lg py-[0.5vw] z-50">
-                                <button
-                                    class="block w-full text-left px-[1vw] py-[0.6vw] text-[0.85vw] font-semibold hover:bg-[#fce7f3] cursor-pointer"
-                                    (click)="irAMiCuenta()">Mi Cuenta</button>
-                                <button
-                                    class="block w-full text-left px-[1vw] py-[0.6vw] text-[0.85vw] font-semibold text-red-600 hover:bg-red-50 cursor-pointer"
-                                    (click)="cerrarSesion()">Cerrar sesión</button>
-                            </div>
-                        }
-                    </div>
-                } @else {
-                    <button class="mr-[1vw]" (click)="navigateTo('login')">
-                        <img class="h-[2.5vw] cursor-pointer" src="/assets/images/account-icon.png" alt="Iniciar sesión">
-                    </button>
-                }
-                <!-- BotÃ³n del carrito con badge del total de artÃ­culos -->
-                <button class="cursor-pointer h-[2.5vw] pt-[0.2vw] relative" (click)="openPopUp()">
-                    <img src="/assets/images/shopping-cart.png" alt="Carrito de compras" class="h-[2vw] pr-[1vw]">
-                    @if (cartService.totalItems() > 0) {
-                        <span
-                            class="absolute -top-[0.2vw] right-[0.4vw] bg-[var(--pink-beauty-hover)] text-white text-[0.65vw] font-bold min-w-[1.3vw] h-[1.3vw] px-[0.35vw] rounded-full flex items-center justify-center shadow">
-                            {{ cartService.totalItems() }}
-                        </span>
-                    }
-                </button>
+    <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-brand-charcoal/85">
+      <a class="cursor-pointer hover:text-brand-berry transition-colors" (click)="navigateTo('')">Inicio</a>
+      <a class="cursor-pointer hover:text-brand-berry transition-colors" (click)="navigateTo('services')">Servicios</a>
+      <a class="cursor-pointer hover:text-brand-berry transition-colors" (click)="navigateTo('products')">Productos</a>
+      <a class="cursor-pointer hover:text-brand-berry transition-colors" (click)="navigateTo('about-us')">Nosotros</a>
+      <a class="cursor-pointer hover:text-brand-berry transition-colors" (click)="navigateTo('contact')">Contactanos</a>
+      <a class="cursor-pointer hover:text-brand-berry transition-colors" (click)="navigateTo('location')">Ubicanos</a>
+      <a class="cursor-pointer hover:text-brand-berry transition-colors" *ngIf="session.rol() === '1'" href="https://beauty-spa-admin.vercel.app/login" target="_blank">Admin</a>
+    </nav>
+
+    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+      <a class="p-2 rounded-full hover:bg-brand-roseSoft transition-colors" href="https://www.instagram.com/projectbeautyspa081/" target="_blank" aria-label="Instagram">
+        <img class="h-6 w-6" src="/assets/images/Insta-icon.png" alt="Instagram">
+      </a>
+
+      @if (session.logueado) {
+        <div class="relative">
+          <button class="flex items-center gap-2 p-2 rounded-full hover:bg-brand-roseSoft transition-colors cursor-pointer" (click)="toggleUserMenu()">
+            <img class="h-6 w-6" src="/assets/images/account-icon.png" alt="Mi cuenta">
+            <span class="hidden md:inline text-sm font-semibold max-w-28 truncate">Hola, {{ session.usuario() }}</span>
+          </button>
+          @if (showUserMenu) {
+            <div class="fixed inset-0 z-40" (click)="closeUserMenu()"></div>
+            <div class="absolute right-0 top-full mt-2 w-44 bg-white border border-brand-border rounded-2xl shadow-soft-card py-2 z-50">
+              <button class="block w-full text-left px-4 py-2.5 text-sm font-medium hover:bg-brand-roseSoft hover:text-brand-berry cursor-pointer" (click)="irAMiCuenta()">Mi Cuenta</button>
+              <button class="block w-full text-left px-4 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 cursor-pointer" (click)="cerrarSesion()">Cerrar sesión</button>
             </div>
+          }
         </div>
-    </div>
-</div>
-<div class="flex items-center justify-center ">
-    <hr class="bg-[var(--pink-beauty)] border-0 h-[0.1vw] w-[100%] ">
-</div>
+      } @else {
+        <button class="p-2 rounded-full hover:bg-brand-roseSoft transition-colors cursor-pointer" (click)="navigateTo('login')" aria-label="Iniciar sesión">
+          <img class="h-6 w-6" src="/assets/images/account-icon.png" alt="Iniciar sesión">
+        </button>
+      }
 
-<!-- Esto es un pop-up, aqui se almacena la logica y funcionalidad del pop-up -->
+      <button class="relative p-2 rounded-full hover:bg-brand-roseSoft transition-colors cursor-pointer" (click)="openPopUp()" aria-label="Carrito">
+        <img src="/assets/images/shopping-cart.png" alt="Carrito de compras" class="h-6 w-6">
+        @if (cartService.totalItems() > 0) {
+          <span class="absolute -top-0.5 -right-0.5 bg-brand-berry text-white text-[10px] font-bold min-w-5 h-5 px-1 rounded-full flex items-center justify-center shadow">{{ cartService.totalItems() }}</span>
+        }
+      </button>
+    </div>
+  </div>
+
+  <nav class="lg:hidden border-t border-brand-border/70 px-4 py-2 flex gap-4 overflow-x-auto text-sm font-medium text-brand-charcoal/85 whitespace-nowrap">
+    <a class="cursor-pointer hover:text-brand-berry" (click)="navigateTo('')">Inicio</a>
+    <a class="cursor-pointer hover:text-brand-berry" (click)="navigateTo('services')">Servicios</a>
+    <a class="cursor-pointer hover:text-brand-berry" (click)="navigateTo('products')">Productos</a>
+    <a class="cursor-pointer hover:text-brand-berry" (click)="navigateTo('about-us')">Nosotros</a>
+    <a class="cursor-pointer hover:text-brand-berry" (click)="navigateTo('contact')">Contactanos</a>
+    <a class="cursor-pointer hover:text-brand-berry" (click)="navigateTo('location')">Ubicanos</a>
+  </nav>
+</header>
+
 @if (ShowPopUp) {
-    <div class="font-[Nunito Sans] text-[var(--dark-beauty-text)]">
-        <div class="fixed top-0 left-0 w-full h-full bg-black/50 z-20 ">
-            <div class="flex justify-center items-center h-full">
-                <div class="bg-[var(--white-beauty)] h-[37vw] w-[60vw] rounded-xl relative">
-                    <!-- Encabezado del carrito -->
-                    <div class="flex justify-center p-[1vw]">
-                        <div class="font-semibold flex w-full items-center justify-center">
-                            <p class="text-[1.2vw]">Tu carrito</p>
-                        </div>
-                        <div class="justify-end items-end flex w-[25%]">
-                            <button class="cursor-pointer" (click)="closePopUp()">
-                                <img class="h-[2.5vw]" src="/assets/images/close-button.png" alt="Cerrar">
-                            </button>
-                        </div>
-                    </div>
-                    <div class="flex justify-center items-center">
-                        <hr class="h-[0.1vw] bg-[var(--pink-beauty)] border-0 w-[97%]">
-                    </div>
+  <div class="fixed inset-0 bg-black/45 z-[70] flex items-center justify-center p-4 font-sans text-brand-charcoal">
+    <div class="bg-white w-full max-w-5xl max-h-[90vh] rounded-3xl shadow-soft-card overflow-hidden relative">
+      <div class="flex items-center justify-between px-5 sm:px-7 py-4 border-b border-brand-border">
+        <p class="font-serif text-2xl font-semibold">Tu carrito</p>
+        <button class="cursor-pointer p-2 rounded-full hover:bg-brand-roseSoft" (click)="closePopUp()" aria-label="Cerrar">
+          <img class="h-6 w-6" src="/assets/images/close-button.png" alt="Cerrar">
+        </button>
+      </div>
 
-                    @if (cartService.items().length === 0) {
-                        <!-- Carrito vacío -->
-                        <div class="flex flex-col items-center justify-center h-[24vw] text-gray-400">
-                            <img src="/assets/images/shopping-cart.png" alt="" class="h-[6vw] opacity-40 mb-[1vw]">
-                            <p class="text-[1.1vw] font-semibold text-gray-500">Tu carrito está vacío</p>
-                            <button (click)="navigateTo('products')"
-                                class="mt-[1.5vw] bg-[var(--pink-beauty)] cursor-pointer font-bold text-[0.9vw] py-[0.7vw] px-[2vw] rounded-full hover:bg-[var(--pink-beauty-hover)] transition-colors">
-                                Ver productos
-                            </button>
-                        </div>
-                    } @else {
-                        <!-- Lista de productos + resumen -->
-                        <div class="flex justify-center items-center p-[0.5vw]">
-                            <div class="mt-[1vw] h-[29vw] w-[43vw] overflow-y-auto">
-                                @for (item of cartService.items(); track item.producto.idProducto) {
-                                    <div
-                                        class="border-[var(--pink-beauty)] border-2 rounded-xl h-[5.5vw] w-[40vw] items-center flex mb-[1vw]">
-
-                                        <img [src]="imagenDe(item.producto.idProducto)" alt="Producto"
-                                            class="h-[4.5vw] w-[4.5vw] m-[0.5vw] rounded-xl object-cover">
-
-                                        <div class="flex flex-col font-semibold w-[10vw]">
-                                            <p class="text-[0.9vw]">{{ item.producto.nombre }}</p>
-                                            <p class="text-[var(--pink-beauty)] text-[0.8vw]">{{ item.producto.medida }}</p>
-                                            <p class="text-[var(--pink-beauty)] text-[0.8vw]">
-                                                {{ currencyFormat(item.producto.precio) }} c/u
-                                            </p>
-                                        </div>
-
-                                        <!-- Contador de cantidad REAL (sumar / restar) -->
-                                        <app-counter-component class="ml-auto" [value]="item.cantidad"
-                                            (valueChange)="cambiarCantidad(item.producto.idProducto, $event)">
-                                        </app-counter-component>
-
-                                        <div class="flex items-center">
-                                            <button class="cursor-pointer" title="Eliminar"
-                                                (click)="eliminarProducto(item.producto.idProducto)">
-                                                <img src="/assets/images/trash.png" alt="Borrar"
-                                                    class="h-[2vw] m-[0.5vw]">
-                                            </button>
-                                        </div>
-                                    </div>
-                                }
-                            </div>
-
-                            <!-- Resumen de la compra (valores reales del carrito) -->
-                            <div
-                                class="w-[19vw] border-[var(--pink-beauty)] border-2 rounded-2xl ml-[1vw] mt-[2vw] h-[29vw] p-[1vw]">
-                                <div>
-                                    <p class="text-[1vw] font-semibold">Resumen de la compra</p>
-                                </div>
-                                <div class="flex justify-between mt-[2vw]">
-                                    <p class="text-[0.9vw] font-semibold ">Subtotal:
-                                        {{ currencyFormat(cartService.subtotal()) }}</p>
-                                </div>
-                                <div class="flex justify-between mt-[2vw]">
-                                    <p class="text-[0.9vw] font-semibold text-[var(--pink-beauty)]">Impuestos:
-                                        {{ currencyFormat(cartService.impuestos()) }}</p>
-                                </div>
-                                <div class="flex justify-between mt-[2vw]">
-                                    <p class="text-[0.9vw] font-semibold text-[var(--pink-beauty)]">Envío a casa:
-                                        {{ currencyFormat(cartService.envio()) }}</p>
-                                </div>
-                                <div class="flex justify-between mt-[3vw]">
-                                    <p class="text-[0.9vw] font-semibold ">Total:
-                                        {{ currencyFormat(cartService.total()) }}</p>
-                                </div>
-                                <button
-                                    class="bg-[var(--pink-beauty)] w-[100%] h-[2.5vw] mt-[2.5vw] rounded-[0.3vw] cursor-pointer font-bold text-[0.9vw] hover:bg-[var(--pink-beauty-hover)] transition-colors transform"
-                                    (click)="irAPago()">
-                                    Continuar con el Pago
-                                </button>
-                                <button
-                                    class="border-[var(--pink-beauty)] border-2 w-[100%] h-[2.5vw] mt-[1vw] rounded-[0.3vw] cursor-pointer font-bold text-[0.9vw] text-[var(--pink-beauty)] hover:bg-[var(--pink-beauty)] transition-colors transform hover:text-[white] "
-                                    (click)="closePopUp()">
-                                    Continuar Comprando
-                                </button>
-                            </div>
-                        </div>
-                    }
-                </div>
-            </div>
+      @if (cartService.items().length === 0) {
+        <div class="flex flex-col items-center justify-center py-16 px-6 text-center">
+          <img src="/assets/images/shopping-cart.png" alt="" class="h-16 w-16 opacity-35 mb-4">
+          <p class="text-lg font-semibold text-brand-charcoal">Tu carrito está vacío</p>
+          <button (click)="navigateTo('products')" class="mt-5 bg-brand-berry text-white font-semibold text-sm py-3 px-6 rounded-full hover:bg-brand-berryHover transition-colors cursor-pointer">Ver productos</button>
         </div>
+      } @else {
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-0 max-h-[calc(90vh-73px)]">
+          <div class="lg:col-span-8 p-4 sm:p-6 overflow-y-auto max-h-[45vh] lg:max-h-[calc(90vh-73px)] space-y-3">
+            @for (item of cartService.items(); track item.producto.idProducto) {
+              <div class="border border-brand-border rounded-2xl p-3 sm:p-4 flex items-center gap-3 sm:gap-4">
+                <img [src]="imagenDe(item.producto.idProducto)" alt="Producto" class="h-20 w-20 rounded-xl object-cover shrink-0">
+                <div class="min-w-0 flex-1">
+                  <p class="font-semibold text-sm sm:text-base truncate">{{ item.producto.nombre }}</p>
+                  <p class="text-xs sm:text-sm text-brand-muted">{{ item.producto.medida }}</p>
+                  <p class="text-sm font-semibold text-brand-berry mt-1">{{ currencyFormat(item.producto.precio) }} c/u</p>
+                </div>
+                <app-counter-component [value]="item.cantidad" (valueChange)="cambiarCantidad(item.producto.idProducto, $event)"></app-counter-component>
+                <button class="cursor-pointer p-2 rounded-full hover:bg-brand-roseSoft shrink-0" title="Eliminar" (click)="eliminarProducto(item.producto.idProducto)">
+                  <img src="/assets/images/trash.png" alt="Borrar" class="h-5 w-5">
+                </button>
+              </div>
+            }
+          </div>
+
+          <div class="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-brand-border p-5 sm:p-6 bg-brand-petal/40">
+            <p class="font-serif text-xl font-semibold mb-5">Resumen de la compra</p>
+            <div class="space-y-3 text-sm">
+              <div class="flex justify-between"><span>Subtotal</span><span class="font-medium">{{ currencyFormat(cartService.subtotal()) }}</span></div>
+              <div class="flex justify-between text-brand-muted"><span>Impuestos</span><span>{{ currencyFormat(cartService.impuestos()) }}</span></div>
+              <div class="flex justify-between text-brand-muted"><span>Envío a casa</span><span>{{ currencyFormat(cartService.envio()) }}</span></div>
+              <div class="flex justify-between pt-3 border-t border-brand-border text-base font-bold"><span>Total</span><span class="text-brand-berry">{{ currencyFormat(cartService.total()) }}</span></div>
+            </div>
+            <button class="mt-6 w-full bg-brand-berry text-white font-semibold py-3 rounded-full hover:bg-brand-berryHover transition-colors cursor-pointer" (click)="irAPago()">Continuar con el Pago</button>
+            <button class="mt-3 w-full border border-brand-berry text-brand-berry font-semibold py-3 rounded-full hover:bg-brand-roseSoft transition-colors cursor-pointer" (click)="closePopUp()">Continuar Comprando</button>
+          </div>
+        </div>
+      }
     </div>
+  </div>
 }

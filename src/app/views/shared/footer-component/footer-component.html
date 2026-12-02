@@ -1,23 +1,10 @@
-<!-- Componente de Footer HTML -->
-<!-- Este es el pie de página que aparece en todas las páginas -->
-<div class="flex items-center justify-center "></div>
-<div class="font-[Nunito Sans] bg-[#faf7f7] p-[2vw] pt-[0vw]">
-    <!-- Línea divisoria -->
-    <div class="flex items-center justify-center ">
-        <hr class="bg-[var(--pink-beauty)] border-0 h-[0.1vw] w-[97%]  ">
+<footer class="border-t border-brand-border/80 bg-brand-petal font-sans">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+    <div class="flex flex-wrap items-center justify-center gap-5 sm:gap-6 text-brand-berry font-medium">
+      <a class="cursor-pointer hover:text-brand-berryHover transition-colors" (click)="navigateTo('privacy')">Política de privacidad</a>
+      <a class="cursor-pointer hover:text-brand-berryHover transition-colors" (click)="navigateTo('terms')">Términos y condiciones</a>
+      <a class="cursor-pointer hover:text-brand-berryHover transition-colors" (click)="navigateTo('contact')">Contacto</a>
     </div>
-
-    <!-- Contenido del footer: enlaces y copyright -->
-    <div class="flex justify-between items-center pt-[1vw] ">
-        <!-- Enlaces de políticas y contacto -->
-        <div class=" text-[6vw]flex space-x-4">
-            <a href="" class="cursor-pointer hover:underline text-[#ff69b4]" (click)="navigateTo('privacy')">Politica de privacidad</a>
-            <a href="" class="cursor-pointer hover:underline text-[#ff69b4]" (click)="navigateTo('terms')">Terminos y condiciones</a>
-            <a href="" class="cursor-pointer hover:underline text-[#ff69b4]" (click)="navigateTo('contact')">Contacto</a>
-        </div>
-
-        <div class="text-sm">
-            <p>© 2025 Beauty Spa. Todos los derechos reservados.</p>
-        </div>
-    </div>
-</div>
+    <p class="text-brand-muted text-center sm:text-right">© 2025 Beauty Spa. Todos los derechos reservados.</p>
+  </div>
+</footer>

@@ -5,49 +5,49 @@
    (un @import de URL remota en CSS queda despues de las reglas al empaquetar
    y el navegador lo ignora) */
 
-/* Nunito Sans es la fuente de TODO el sitio */
+/* Sistema de diseño Beauty Spa */
 @theme {
   --font-sans: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Noto Serif", serif;
+  --font-serif: "Noto Serif", Georgia, serif;
   --color-brand-berry: #AC2D5E;
   --color-brand-berryHover: #8e234c;
   --color-brand-rose: #F06292;
   --color-brand-roseSoft: #FDF2F4;
   --color-brand-petal: #FCF9F8;
-  --color-brand-cream: #F7F3F1;
-  --color-brand-charcoal: #2D2926;
+  --color-brand-cream: #F5F0F0;
+  --color-brand-blush: #F7F3F1;
+  --color-brand-charcoal: #2D2628;
   --color-brand-muted: #7C7470;
   --color-brand-border: #EFE7E4;
   --shadow-soft-card: 0 10px 30px -5px rgba(172,45,94,0.05), 0 4px 12px -2px rgba(45,41,38,0.03);
   --shadow-button: 0 4px 14px 0 rgba(172,45,94,0.25);
 }
 
-body {
-    font-family: 'Nunito Sans', sans-serif;
-}
-
 :root {
-    --pink-beauty: #f3a1c4;
+    --pink-beauty: #F06292;
     --default-border-radius: 7px;
-    --pink-beauty-hover: #ff69b4;
+    --pink-beauty-hover: #AC2D5E;
+    --dark-beauty-text: #2D2628;
+    --white-beauty: #FCF9F8;
 }
 
-:root {
-    --dark-beauty-text: #333333;
-}
-
-:root {
-    --white-beauty: #faf7f7;
-}
-
-html,
-body {
-    height: 100%;
-}
+html, body { height: 100%; }
 
 body {
     margin: 0;
+    font-family: 'Nunito Sans', sans-serif;
+    color: var(--dark-beauty-text);
+    background: var(--white-beauty);
 }
+
+h1, h2, h3, .font-editorial { font-family: 'Noto Serif', Georgia, serif; }
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1);
+}
+.reveal-on-scroll.revealed { opacity: 1; transform: translateY(0); }
 
 .mat-calendar {
     font-family: 'Nunito Sans', sans-serif;
@@ -225,3 +225,13 @@ mat-form-field {
 .p-toast .p-toast-message {
   animation: toastSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
+
+/* Homogeneidad visual global */
+.bg-\[\#fdf2f8\], .bg-\[\#fcf7f8\], .bg-\[\#faf7f7\], .bg-\[var\(--white-beauty\)\] { background-color: var(--color-brand-petal) !important; }
+.text-\[\#f3a1c4\], .text-\[\#ff69b4\], .text-\[var\(--pink-beauty\)\], .text-\[var\(--pink-beauty-hover\)\] { color: var(--color-brand-berry) !important; }
+.bg-\[\#f3a1c4\], .bg-\[\#ff69b4\], .bg-\[var\(--pink-beauty\)\], .bg-\[var\(--pink-beauty-hover\)\] { background-color: var(--color-brand-berry) !important; color: #fff; }
+.border-\[\#f3a1c4\], .border-\[var\(--pink-beauty\)\] { border-color: var(--color-brand-rose) !important; }
+.hover\:bg-\[\#ff69b4\]:hover, .hover\:bg-\[\#f3a1c4\]:hover, .hover\:bg-\[var\(--pink-beauty-hover\)\]:hover { background-color: var(--color-brand-berryHover) !important; color:#fff !important; }
+.text-\[var\(--dark-beauty-text\)\] { color: var(--color-brand-charcoal) !important; }
+button.bg-brand-berry, a.bg-brand-berry { color: #fff; }
+@media (prefers-reduced-motion: reduce) { .reveal-on-scroll, .animate-slide { animation:none !important; transition:none !important; transform:none !important; opacity:1 !important; } }

@@ -1,107 +1,79 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ToastModule } from 'primeng/toast';
 import { MessageService } from 'primeng/api';
 import { Servicio, ServicioService } from '../../services/servicio.service';
+import { Resena, ResenaService, ResumenItemResena } from '../../services/resena.service';
+import { SessionService } from '../../services/session.service';
 
-// Agrupa los servicios por su categoría real de la BD
-interface CategoriaServicios {
-  nombre: string;
-  servicios: Servicio[];
-}
+interface CategoriaServicios { nombre: string; servicios: Servicio[]; }
 
 @Component({
   selector: 'app-services-component',
   standalone: true,
-  imports: [CommonModule, ToastModule],
+  imports: [CommonModule, ToastModule, FormsModule],
   providers: [MessageService],
   templateUrl: './services-component.html',
   styleUrl: './services-component.css',
 })
 export class ServicesComponent implements OnInit {
-
   private servicioService = inject(ServicioService);
+  private resenaService = inject(ResenaService);
+  public session = inject(SessionService);
   private router = inject(Router);
   private messageService = inject(MessageService);
 
   cargando = signal(false);
   categorias = signal<CategoriaServicios[]>([]);
+  resumenServicios = signal<Record<number, ResumenItemResena>>({});
+  resenas = signal<Resena[]>([]);
+  servicioSeleccionado = signal<number | null>(null);
+  calificacion = signal(5);
+  comentario = signal('');
+  enviando = signal(false);
 
-  // La tabla servicio NO tiene campo imagen, así que mapeamos aquí
-  // las fotos que ya existen en assets/images por id de servicio.
-  private imagenes: Record<number, string> = {
-    1: '/assets/images/manicure.jpg',
-    2: '/assets/images/nails.jpg',
-    3: '/assets/images/pedicure.jpg',
-    4: '/assets/images/nails.jpg',
-    5: '/assets/images/facial-treatment.jpg',
-    6: '/assets/images/facial-treatment.jpg',
-    7: '/assets/images/facial-treatment.jpg',
-    8: '/assets/images/depilation.jpg',
-    9: '/assets/images/massages.jpg',
-    10: '/assets/images/coloring-hair.jpg',
-    11: '/assets/images/hair-treatment.jpg',
-    12: '/assets/images/hair-cut.jpg',
-    13: '/assets/images/coloring-hair.jpg',
-    14: '/assets/images/hand-cream.jpg',
-    15: '/assets/images/exfoliant.jpg',
-    16: '/assets/images/exfoliante-corporal.jpeg',
-    17: '/assets/images/essential-oil.jpg',
-  };
-
-  // Respaldo por categoría si aparece un servicio que no está en el mapa de arriba
-  private imagenesPorCategoria: Record<string, string> = {
-    'PELUQUERIA': '/assets/images/hair-cut.jpg',
-    'MANICURA Y PEDICURA': '/assets/images/manicure.jpg',
-    'FACIALES': '/assets/images/facial-treatment.jpg',
-    'CORPORALES Y SPA': '/assets/images/massages.jpg',
-  };
-
-  // Orden en que se muestran las categorías (los ids de la BD)
+  private imagenes: Record<number, string> = {1:'/assets/images/manicure.jpg',2:'/assets/images/nails.jpg',3:'/assets/images/pedicure.jpg',4:'/assets/images/nails.jpg',5:'/assets/images/facial-treatment.jpg',6:'/assets/images/facial-treatment.jpg',7:'/assets/images/facial-treatment.jpg',8:'/assets/images/depilation.jpg',9:'/assets/images/massages.jpg',10:'/assets/images/coloring-hair.jpg',11:'/assets/images/hair-treatment.jpg',12:'/assets/images/hair-cut.jpg',13:'/assets/images/coloring-hair.jpg',14:'/assets/images/hand-cream.jpg',15:'/assets/images/exfoliant.jpg',16:'/assets/images/exfoliante-corporal.jpeg',17:'/assets/images/essential-oil.jpg'};
+  private imagenesPorCategoria: Record<string, string> = {'PELUQUERIA':'/assets/images/hair-cut.jpg','MANICURA Y PEDICURA':'/assets/images/manicure.jpg','FACIALES':'/assets/images/facial-treatment.jpg','CORPORALES Y SPA':'/assets/images/massages.jpg'};
   private ordenCategorias = ['PELUQUERIA', 'MANICURA Y PEDICURA', 'FACIALES', 'CORPORALES Y SPA'];
 
   ngOnInit(): void {
     this.cargando.set(true);
-
     this.servicioService.obtenerServicios(true).subscribe({
       next: (servicios) => {
-        // 1. Agrupar por categoría
         const grupos = new Map<string, Servicio[]>();
-        for (const s of servicios) {
-          const categoria = s.categoriaNombre ?? 'Otros';
-          if (!grupos.has(categoria)) grupos.set(categoria, []);
-          grupos.get(categoria)!.push(s);
-        }
-
-        // 2. Ordenar según el orden oficial de la BD y descartar categorías vacías
-        const categorias: CategoriaServicios[] = this.ordenCategorias
-          .filter((nombre) => grupos.has(nombre))
-          .map((nombre) => ({ nombre, servicios: grupos.get(nombre)! }));
-
+        for (const s of servicios) { const categoria = s.categoriaNombre ?? 'Otros'; if (!grupos.has(categoria)) grupos.set(categoria, []); grupos.get(categoria)!.push(s); }
+        const categorias = this.ordenCategorias.filter(n => grupos.has(n)).map(n => ({ nombre: n, servicios: grupos.get(n)! }));
         this.categorias.set(categorias);
+        const primero = categorias[0]?.servicios[0]?.idServicios ?? null;
+        this.servicioSeleccionado.set(primero);
+        if (primero) this.cargarResenas(primero);
       },
-      error: (err) => {
-        console.error('Error al cargar servicios', err);
-        this.messageService.add({
-          severity: 'error',
-          summary: 'Error',
-          detail: 'No se pudieron cargar los servicios',
-          life: 4000,
-        });
-      },
+      error: () => this.messageService.add({ severity: 'error', summary: 'Error', detail: 'No se pudieron cargar los servicios', life: 4000 }),
       complete: () => this.cargando.set(false),
     });
+    this.cargarResumen();
   }
 
-  imagenDe(servicio: Servicio): string {
-    return this.imagenes[servicio.idServicios]
-      ?? this.imagenesPorCategoria[servicio.categoriaNombre]
-      ?? '/assets/images/hair-cut.jpg';
-  }
+  cargarResumen(): void { this.resenaService.obtenerResumen().subscribe({ next: r => { const map: Record<number, ResumenItemResena> = {}; r.servicios.forEach(s => map[s.id] = s); this.resumenServicios.set(map); }, error: () => {} }); }
+  cargarResenas(idServicio: number): void { this.servicioSeleccionado.set(idServicio); this.resenaService.porServicio(idServicio).subscribe({ next: r => this.resenas.set(r), error: () => this.resenas.set([]) }); }
+  resumenDe(idServicio: number) { return this.resumenServicios()[idServicio]; }
+  estrellas(n: number): number[] { return [1,2,3,4,5].map(i => i <= Math.round(n) ? 1 : 0); }
+  imagenDe(servicio: Servicio): string { return this.imagenes[servicio.idServicios] ?? this.imagenesPorCategoria[servicio.categoriaNombre] ?? '/assets/images/hair-cut.jpg'; }
+  agendar(idServicio: number): void { this.router.navigate(['/schedule'], { queryParams: { servicio: idServicio } }); }
 
-  // Lleva al formulario de citas con el servicio YA marcado (query param)
-  agendar(idServicio: number): void {
-    this.router.navigate(['/schedule'], { queryParams: { servicio: idServicio } });
+  enviarResena(): void {
+    const idServicio = this.servicioSeleccionado();
+    if (!idServicio) return;
+    if (!this.session.logueado) { this.messageService.add({ severity: 'warn', summary: 'Inicia sesi?n', detail: 'Debes iniciar sesi?n para dejar una rese?a', life: 3500 }); this.router.navigate(['/login']); return; }
+    const comentario = this.comentario().trim();
+    if (comentario.length < 5) { this.messageService.add({ severity: 'warn', summary: 'Comentario corto', detail: 'Escribe al menos 5 caracteres', life: 3000 }); return; }
+    this.enviando.set(true);
+    this.resenaService.crear({ idServicio, calificacion: this.calificacion(), comentario }).subscribe({
+      next: r => { this.resenas.update(list => [r, ...list]); this.comentario.set(''); this.calificacion.set(5); this.cargarResumen(); this.messageService.add({ severity: 'success', summary: 'Rese?a enviada', detail: 'Gracias por compartir tu experiencia', life: 3000 }); },
+      error: err => this.messageService.add({ severity: 'warn', summary: 'No se pudo enviar', detail: err?.error?.mensaje || 'Intenta nuevamente', life: 3500 }),
+      complete: () => this.enviando.set(false)
+    });
   }
 }

@@ -1,131 +1,164 @@
-<!-- Componente de Home HTML -->
-<div class="bg-[var(--white-beauty)] font-[Nunito Sans] m-0 p-0 box-border">
-    <!-- Sección: Carrusel de imágenes principales -->
-    <div class="w-full overflow-hidden relative">
-        <ul class="flex animate-slide">
-            <li class="w-full shrink-0 relative " >
-                <img class="w-full h-[817px] object-cover " src="/assets/images/1.jpg" alt="">
-                <div class="absolute inset-0 flex flex-col justify-center items-center p-[3vw] bg-black/30 text-white">
-                    <h2 class="font-bold text-[5vw] pb-[4vw]">Bienvenido a Beauty Spa</h2>
-                    <p class="text-[1.4vw] pb-[2vw] text-center">Tu oasis de tranquilidad y belleza. Descubre nuestros
-                        tratamientos <br><br> personalizados y productos de alta calidad.</p>
-                    <div class="text-[1vw]">
-                        <button
-                            class="cursor-pointer bg-[#f9b9d9] p-[1vw] rounded-3xl w-[11vw] font-semibold text-[var(--dark-beauty-text)]" (click)="navigateTo('schedule')">
-                            Agendar Cita</button>
-                    </div>
-                </div>
-            </li>
-            <li class="w-full shrink-0 relative ">
-                <img class="w-full h-[817px] object-cover " src="/assets/images/3.jpg" alt="">
-                <div class="absolute inset-0 flex flex-col justify-center items-center p-[3vw] bg-black/30 text-white">
-                    <h2 class="font-bold text-[5vw] pb-[4vw]">Relájate y Renueva</h2>
-                    <p class="text-[1.4vw] pb-[2vw] text-center">Tratamientos de spa diseñados para tu bienestar y
-                        descanso.</p>
-                    <div class="text-[1vw]">
-                        <button
-                            class="cursor-pointer bg-[#f9b9d9] p-[1vw] rounded-3xl w-[11vw] font-semibold text-[var(--dark-beauty-text)]" (click)="navigateTo('services')">
-                            Explorar Servicios</button>
-                    </div>
-                </div>
-            </li>
-            <li class="w-full shrink-0 relative ">
-                <img class="w-full h-[817px] object-cover " src="/assets/images/2.jpg" alt="">
-                <div class="absolute inset-0 flex flex-col justify-center items-center p-[3vw] bg-black/30 text-white">
-                    <h2 class="font-bold text-[5vw] pb-[4vw]">Cuidado y Belleza</h2>
-                    <p class="text-[1.4vw] pb-[2vw] text-center">Manicure, pedicure y más servicios de alta calidad.</p>
-                    <div class="text-[1vw]">
-                        <button
-                            class="cursor-pointer bg-[#f9b9d9] p-[1vw] rounded-3xl w-[11vw] font-semibold text-[var(--dark-beauty-text)]" (click)="navigateTo('products')">
-                            Explorar <br> <br> Productos</button>
-                    </div>
-                </div>
-            </li>
-        </ul>
+<div class="bg-brand-petal text-brand-charcoal font-sans overflow-x-hidden">
+  <section class="relative w-full overflow-hidden border-b border-brand-border/60">
+    <ul class="flex animate-slide">
+      <li class="w-full shrink-0 relative min-h-[520px] sm:min-h-[620px] lg:min-h-[760px]">
+        <img class="absolute inset-0 w-full h-full object-cover" src="/assets/images/1.jpg" alt="Bienvenido a Beauty Spa">
+        <div class="absolute inset-0 bg-gradient-to-r from-black/55 via-black/35 to-black/20"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 min-h-[520px] sm:min-h-[620px] lg:min-h-[760px] flex items-center justify-center text-center">
+          <div class="max-w-4xl text-white reveal-on-scroll">
+            <p class="text-xs sm:text-sm tracking-[0.25em] uppercase text-white/80 mb-4">Bienestar y belleza</p>
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-semibold leading-[1.1] mb-5">Bienvenido a Beauty Spa</h1>
+            <p class="text-base sm:text-lg lg:text-xl text-white/90 mb-8 leading-relaxed max-w-3xl mx-auto">Tu oasis de tranquilidad y belleza. Descubre nuestros<br class="hidden sm:block">tratamientos personalizados y productos de alta calidad.</p>
+            <button class="bg-brand-rose hover:bg-brand-berry text-white px-8 py-3.5 rounded-full font-semibold shadow-button transition-all duration-300 hover:-translate-y-0.5 cursor-pointer" (click)="navigateTo('schedule')">Agendar Cita</button>
+          </div>
+        </div>
+      </li>
+      <li class="w-full shrink-0 relative min-h-[520px] sm:min-h-[620px] lg:min-h-[760px]">
+        <img class="absolute inset-0 w-full h-full object-cover" src="/assets/images/3.jpg" alt="Rel?jate y Renueva">
+        <div class="absolute inset-0 bg-gradient-to-r from-black/55 via-black/35 to-black/20"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 min-h-[520px] sm:min-h-[620px] lg:min-h-[760px] flex items-center justify-center text-center">
+          <div class="max-w-4xl text-white reveal-on-scroll">
+            <p class="text-xs sm:text-sm tracking-[0.25em] uppercase text-white/80 mb-4">Cuidado integral</p>
+            <h2 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-semibold leading-[1.1] mb-5">Rel?jate y Renueva</h2>
+            <p class="text-base sm:text-lg lg:text-xl text-white/90 mb-8 leading-relaxed max-w-3xl mx-auto">Tratamientos de spa dise?ados para tu bienestar y descanso.</p>
+            <button class="bg-brand-rose hover:bg-brand-berry text-white px-8 py-3.5 rounded-full font-semibold shadow-button transition-all duration-300 hover:-translate-y-0.5 cursor-pointer" (click)="navigateTo('services')">Explorar Servicios</button>
+          </div>
+        </div>
+      </li>
+      <li class="w-full shrink-0 relative min-h-[520px] sm:min-h-[620px] lg:min-h-[760px]">
+        <img class="absolute inset-0 w-full h-full object-cover" src="/assets/images/2.jpg" alt="Cuidado y Belleza">
+        <div class="absolute inset-0 bg-gradient-to-r from-black/55 via-black/35 to-black/20"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 min-h-[520px] sm:min-h-[620px] lg:min-h-[760px] flex items-center justify-center text-center">
+          <div class="max-w-4xl text-white reveal-on-scroll">
+            <p class="text-xs sm:text-sm tracking-[0.25em] uppercase text-white/80 mb-4">Beauty Spa</p>
+            <h2 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-semibold leading-[1.1] mb-5">Cuidado y Belleza</h2>
+            <p class="text-base sm:text-lg lg:text-xl text-white/90 mb-8 leading-relaxed max-w-3xl mx-auto">Manicure, pedicure y m?s servicios de alta calidad.</p>
+            <button class="bg-brand-rose hover:bg-brand-berry text-white px-8 py-3.5 rounded-full font-semibold shadow-button transition-all duration-300 hover:-translate-y-0.5 cursor-pointer" (click)="navigateTo('products')">Explorar Productos</button>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="py-20 sm:py-24 px-6 lg:px-10 max-w-7xl mx-auto" id="servicios">
+    <div class="text-center max-w-2xl mx-auto mb-14 reveal-on-scroll">
+      <p class="text-brand-berry text-xs uppercase tracking-[0.25em] font-semibold mb-3">Nuestros Servicios</p>
+      <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-brand-charcoal mb-4">Rel?jate, renu?vate y rejuvenece.</h2>
+      <p class="text-brand-muted text-base sm:text-lg">Experiencias pensadas para tu bienestar, con la calidad y calidez de Beauty Spa.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <article class="group bg-white rounded-3xl overflow-hidden border border-brand-border/60 shadow-soft-card hover:-translate-y-1.5 hover:shadow-xl transition-all duration-300 cursor-pointer reveal-on-scroll" (click)="navigateTo('services')">
+        <div class="relative aspect-[4/3] overflow-hidden"><video #homeVideo class="w-full h-full object-cover" src="/assets/videos/facial-treatment.webm" autoplay muted loop playsinline></video><div class="absolute inset-0 bg-brand-berry/0 group-hover:bg-brand-berry/10 transition-colors"></div></div>
+        <div class="p-6 text-center"><h3 class="font-serif text-2xl font-medium text-brand-charcoal group-hover:text-brand-berry transition-colors">Tratamientos Faciales</h3></div>
+      </article>
+      <article class="group bg-white rounded-3xl overflow-hidden border border-brand-border/60 shadow-soft-card hover:-translate-y-1.5 hover:shadow-xl transition-all duration-300 cursor-pointer reveal-on-scroll" (click)="navigateTo('services')">
+        <div class="relative aspect-[4/3] overflow-hidden"><video #homeVideo class="w-full h-full object-cover" src="/assets/videos/masagges-treatments.webm" autoplay muted loop playsinline></video><div class="absolute inset-0 bg-brand-berry/0 group-hover:bg-brand-berry/10 transition-colors"></div></div>
+        <div class="p-6 text-center"><h3 class="font-serif text-2xl font-medium text-brand-charcoal group-hover:text-brand-berry transition-colors">Masajes Relajantes</h3></div>
+      </article>
+      <article class="group bg-white rounded-3xl overflow-hidden border border-brand-border/60 shadow-soft-card hover:-translate-y-1.5 hover:shadow-xl transition-all duration-300 cursor-pointer reveal-on-scroll" (click)="navigateTo('services')">
+        <div class="relative aspect-[4/3] overflow-hidden"><video #homeVideo class="w-full h-full object-cover" src="/assets/videos/beauty-salon.webm" autoplay muted loop playsinline></video><div class="absolute inset-0 bg-brand-berry/0 group-hover:bg-brand-berry/10 transition-colors"></div></div>
+        <div class="p-6 text-center"><h3 class="font-serif text-2xl font-medium text-brand-charcoal group-hover:text-brand-berry transition-colors">Tratamientos de est?tica</h3></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="py-20 sm:py-24 px-6 lg:px-10 bg-brand-cream/70 border-y border-brand-border/60" id="productos">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal-on-scroll">
+        <p class="text-brand-berry text-xs uppercase tracking-[0.25em] font-semibold mb-3">Productos Destacados</p>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-brand-charcoal mb-4">Lleva la experiencia del spa a tu casa.</h2>
+        <p class="text-brand-muted text-base sm:text-lg">Una selecci?n de nuestros favoritos para cuidar de ti todos los d?as.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
+        @for (producto of productosDestacados; track producto.nombre) {
+          <article class="group bg-white rounded-3xl overflow-hidden border border-brand-border/60 shadow-soft-card hover:-translate-y-1.5 hover:shadow-xl transition-all duration-300 cursor-pointer reveal-on-scroll" (click)="navigateTo('products')">
+            <div class="relative aspect-square overflow-hidden bg-brand-blush"><img [src]="producto.imagen" [alt]="producto.nombre" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"></div>
+            <div class="p-5">
+              <h3 class="font-serif text-lg font-semibold text-brand-charcoal mb-2 group-hover:text-brand-berry transition-colors">{{ producto.nombre }}</h3>
+              <p class="text-sm text-brand-muted leading-relaxed">{{ producto.descripcion }}</p>
+            </div>
+          </article>
+        }
+      </div>
+      <div class="text-center mt-10 reveal-on-scroll">
+        <button class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-brand-berry text-brand-berry font-semibold hover:bg-brand-berry hover:text-white transition-colors cursor-pointer" (click)="navigateTo('products')">Ver todos los productos</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 sm:py-24 px-6 lg:px-10 max-w-7xl mx-auto" id="testimonios">
+    <div class="text-center max-w-2xl mx-auto mb-14 reveal-on-scroll">
+      <p class="text-brand-berry text-xs uppercase tracking-[0.25em] font-semibold mb-3">Opiniones reales</p>
+      <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-brand-charcoal mb-4">?Qu? dicen nuestros clientes?</h2>
+      <div class="inline-flex items-center gap-2 bg-brand-roseSoft border border-brand-rose/20 rounded-full px-5 py-2 text-sm font-medium text-brand-charcoal mt-2">
+        <div class="flex text-amber-500 text-base leading-none">@for (s of estrellas(resumen().promedioGeneral || 0); track $index) { <span>{{ s ? '?' : '?' }}</span> }</div>
+        <span><strong>{{ resumen().total ? (resumen().promedioGeneral | number:'1.1-1') : '0.0' }} / 5</strong> ? {{ resumen().total }} rese?as</span>
+      </div>
     </div>
 
-    <!-- Sección: Nuestros Servicios -->
-    <!-- Esta sección muestra los servicios principales con videos en autoplay -->
-    <div class="flex justify-center items-center p-[2vw] pt-[4.5vw]">
-        <div class="text-center">
-            <p class="text-[2.5vw] font-semibold">Nuestros Servicios</p>
-            <P class="text-[1.2vw] pt-[1.7vw] ">Relájate, renuévate y rejuvenece.</P>
+    @if (cargandoResenas()) {
+      <p class="text-center text-brand-muted">Cargando rese?as...</p>
+    } @else if (resenas().length === 0) {
+      <div class="max-w-3xl mx-auto bg-white border border-brand-border rounded-3xl p-8 text-center shadow-soft-card reveal-on-scroll">
+        <p class="font-serif text-2xl text-brand-charcoal mb-2">A?n no hay rese?as visibles</p>
+        <p class="text-brand-muted mb-6">S? de las primeras personas en compartir tu experiencia en servicios o productos.</p>
+        <div class="flex justify-center gap-3 flex-wrap">
+          <button class="px-6 py-3 rounded-full bg-brand-berry text-white font-semibold cursor-pointer hover:bg-brand-berryHover" (click)="navigateTo('services')">Opinar en servicios</button>
+          <button class="px-6 py-3 rounded-full border border-brand-berry text-brand-berry font-semibold cursor-pointer hover:bg-brand-roseSoft" (click)="navigateTo('products')">Opinar en productos</button>
         </div>
+      </div>
+    } @else {
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        @for (r of resenas(); track r.idResena) {
+          <article class="bg-white p-7 rounded-3xl border border-brand-border/60 shadow-soft-card hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between reveal-on-scroll">
+            <div>
+              <div class="flex text-amber-500 mb-4 text-lg leading-none">@for (s of estrellas(r.calificacion); track $index) { <span>{{ s ? '?' : '?' }}</span> }</div>
+              <p class="font-serif text-base sm:text-lg text-brand-charcoal/90 italic leading-relaxed mb-6">"{{ r.comentario }}"</p>
+            </div>
+            <div class="flex items-center gap-3 pt-4 border-t border-brand-border/70">
+              <div class="w-11 h-11 rounded-full bg-brand-roseSoft flex items-center justify-center font-serif text-brand-berry font-bold text-sm">{{ r.iniciales }}</div>
+              <div>
+                <h4 class="font-semibold text-sm text-brand-charcoal">{{ r.nombreCliente }}</h4>
+                <p class="text-xs text-brand-muted">{{ r.servicioNombre || r.productoNombre || 'Cliente Beauty Spa' }}</p>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </section>
+
+  <section class="py-20 sm:py-24 px-6 lg:px-10 max-w-7xl mx-auto overflow-hidden" id="experiencia">
+    <div class="text-center max-w-2xl mx-auto mb-14 reveal-on-scroll">
+      <p class="text-brand-berry text-xs uppercase tracking-[0.25em] font-semibold mb-3">Instalaciones y atm?sfera</p>
+      <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-brand-charcoal mb-4">Vive la Experiencia Beauty Spa</h2>
+      <p class="text-brand-muted text-base sm:text-lg">Un santuario de bienestar dise?ado para renovar tus sentidos antes de tu visita.</p>
     </div>
-    <div class="bg-[var(--white-beauty)] p-4">
-        <div class="flex justify-center items-center p-4 gap-[6vw] flex-wrap">
-            <div>
-                <div class="relative" (click)="navigateTo('services')">
-                    <video class="h-[20vw]  rounded-[9px] w-[24vw] object-cover  cursor-pointer" #videosa
-                        src="/assets/videos/facial-treatment.webm" autoplay muted loop playsinline></video>
-                    <div
-                        class="absolute h-[20vw] rounded-[9px] w-[24vw] hover:bg-pink-100/40 z-10 inset-0 cursor-pointer">
-                    </div>
-                </div>
-                <p class="text-[1.2vw] text-center pt-[1vw] font-semibold">Tratamientos Faciales</p>
-            </div>
-            <div>
-                <div class="relative" (click)="navigateTo('services')" >
-                    <video class="h-[20vw] rounded-[9px] w-[24vw] object-cover cursor-pointer" #videosa
-                        src="/assets/videos/masagges-treatments.webm" autoplay muted loop playsinline ></video>
-                    <div
-                        class="absolute h-[20vw] rounded-[9px] w-[24vw] hover:bg-pink-100/40 opacity-0 hover:opacity-100 z-10 inset-0 cursor-pointer transition-opacity duration-300 ease-in-out">
-                    </div>
-                </div>
-                <p class="text-[1.2vw] text-center pt-[1vw] font-semibold">Masajes Relajantes</p>
-            </div>
-            <div>
-                <div class="relative" (click)="navigateTo('services')">
-                    <video class="h-[20vw]  rounded-[9px] w-[24vw] object-cover cursor-pointer" #videosa
-                        src="/assets/videos/beauty-salon.webm" autoplay muted loop playsinline ></video>
-                    <div
-                        class="absolute h-[20vw] rounded-[9px] w-[24vw] hover:bg-pink-100/40 opacity-0 hover:opacity-100 z-10 inset-0 cursor-pointer transition-opacity duration-300 ease-in-out">
-                    </div>
-                </div>
-                <p class="text-[1.2vw] text-center pt-[1vw] font-semibold">Tratamientos de estética</p>
-            </div>
-        </div>
-
-        <!-- Sección: Productos Destacados -->
-        <!-- Esta sección muestra un carrusel de productos destacados del spa -->
-
-        <div class="flex items-center justify-center p-[2vw] pt-[7vw] pb-[4vw]">
-            <div class="text-center">
-                <p class="text-[2.5vw] font-semibold">Productos Destacados</p>
-                <P class="text-[1.2vw] pt-[1.7vw] ">Lleva la experiencia del spa a tu casa.</P>
-            </div>
-        </div>
-
-        <!-- Sección: Carrusel de Productos -->
-        <!-- Contenedor del carrusel que muestra productos de forma automática -->
-        <div class="w-full  overflow-hidden">
-            <!-- Products -->
-            <div class="flex duration-700 ease-linear justify-center space-x-[1.5vw] whitespace-nowrap"
-                style="transform: translateX(0%);" #track>
-                
-                <div *ngFor="let producto of productosDestacados"
-                    class="h-[22vw] rounded-[9px] flex-[0_0_25%] p-[1vw] shadow-lg cursor-pointer hover:shadow-pink-200/50 transition-shadow duration-300 ease-in-out bg-[var(--white-beauty)] overflow-hidden transition-transform duration-300 ease-in-out hover:scale-105">
-                    <img class="w-full h-[15vw] object-cover rounded-[9px]" [src]="producto.imagen" [alt]="producto.nombre">
-                    <p class="text-[1vw] font-semibold pt-[1vw] pb-[0.5vw] pl-[0.5vw]">{{ producto.nombre }}</p>
-                    <p class="text-[0.8vw] pl-[0.5vw]">{{ producto.descripcion }}</p>
-                </div>
-
-            </div>
-
-            <!-- Sección: Banner para agendar cita -->
-            <!-- Este banner invita al usuario a agendar una cita en el spa -->
-
-            <div class= "rounded-[9px]" style="background-image: url('/assets/images/banner.jpg'); background-size: cover; background-position: center; ">
-                <div class="block items-center justify-center text-center p-[5.5vw] mt-[8vw] h-[33vw] mb-[5vw] ">
-                    <p class="text-[2.5vw] pb-[2vw] font-semibold text-white pt-[2vw]">Agenda tu cita hoy</p>
-                    <p class="text-[1vw] pb-[2vw] text-white">Disfruta de una experiencia unica en Beauty SPA. Reserva tu tratamiento<br><br> ahora.</p>
-                    <div class="flex items-center justify-center">
-                        <button
-                            class="text-[1vw] cursor-pointer bg-[#f9b9d9] p-[0.8vw] rounded-3xl w-[9vw] font-semibold text-[var(-dark-beauty-text)]" (click)="navigateTo('schedule')">Agendar
-                            Cita
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="grid grid-cols-12 gap-4 sm:gap-5 items-stretch reveal-on-scroll">
+      <div class="col-span-12 md:col-span-3 flex flex-col gap-4 sm:gap-5">
+        <div class="relative overflow-hidden rounded-3xl shadow-soft-card flex-1 min-h-[220px] cursor-pointer group" (click)="navigateTo('services')"><img src="/assets/images/2.jpg" alt="Atm?sfera Beauty Spa" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"><div class="absolute inset-0 bg-gradient-to-t from-black/45 to-transparent"></div><span class="absolute bottom-4 left-4 text-white text-sm font-semibold">Servicios</span></div>
+        <div class="relative overflow-hidden rounded-3xl shadow-soft-card h-36 cursor-pointer group" (click)="navigateTo('products')"><img src="/assets/images/oil.jpg" alt="Aceites esenciales" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"><span class="absolute bottom-3 left-4 text-white text-sm font-semibold">Productos</span></div>
+      </div>
+      <div class="col-span-12 md:col-span-6 grid grid-cols-2 gap-4 sm:gap-5">
+        <div class="relative overflow-hidden rounded-3xl shadow-soft-card min-h-[280px] sm:min-h-[420px] cursor-pointer group" (click)="navigateTo('services')"><img src="/assets/images/facial-treatment.jpg" alt="Tratamientos faciales" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"><div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-black/65 to-transparent text-white"><p class="text-xs uppercase tracking-wider text-brand-roseSoft">Tratamientos</p><p class="font-serif text-lg">Piel luminosa y calma</p></div></div>
+        <div class="relative overflow-hidden rounded-3xl shadow-soft-card min-h-[280px] sm:min-h-[420px] cursor-pointer group" (click)="navigateTo('services')"><img src="/assets/images/massages.jpg" alt="Masajes relajantes" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"><div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-black/65 to-transparent text-white"><p class="text-xs uppercase tracking-wider text-brand-roseSoft">Masajes</p><p class="font-serif text-lg">Relajaci?n profunda</p></div></div>
+      </div>
+      <div class="col-span-12 md:col-span-3 flex flex-col gap-4 sm:gap-5">
+        <div class="relative overflow-hidden rounded-3xl shadow-soft-card flex-1 min-h-[220px] cursor-pointer group" (click)="navigateTo('services')"><img src="/assets/images/nails.jpg" alt="Tratamientos de est?tica" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"><div class="absolute inset-0 bg-gradient-to-t from-black/45 to-transparent"></div><span class="absolute bottom-4 left-4 text-white text-sm font-semibold">Est?tica</span></div>
+        <div class="relative overflow-hidden rounded-3xl shadow-soft-card h-36 cursor-pointer group" (click)="navigateTo('products')"><img src="/assets/images/serum.jpg" alt="Productos de cuidado" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"><span class="absolute bottom-3 left-4 text-white text-sm font-semibold">Cuidado en casa</span></div>
+      </div>
     </div>
+  </section>
+
+  <section class="py-16 sm:py-20 px-6 lg:px-10 max-w-7xl mx-auto">
+    <div class="relative rounded-[2rem] overflow-hidden min-h-[360px] flex items-center justify-center text-center px-6 py-16 shadow-soft-card reveal-on-scroll">
+      <img alt="Agenda tu cita en Beauty Spa" class="absolute inset-0 w-full h-full object-cover" src="/assets/images/banner.jpg">
+      <div class="absolute inset-0 bg-gradient-to-r from-brand-charcoal/80 via-brand-charcoal/65 to-brand-charcoal/80"></div>
+      <div class="relative z-10 max-w-2xl mx-auto text-white">
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium mb-4 leading-tight">Agenda tu cita hoy</h2>
+        <p class="text-base sm:text-lg text-white/90 mb-8 leading-relaxed font-light">Disfruta de una experiencia unica en Beauty SPA. Reserva tu tratamiento ahora.</p>
+        <button class="inline-block px-10 py-4 rounded-full bg-brand-berry hover:bg-brand-berryHover text-white text-sm font-semibold tracking-wide shadow-button transition-all duration-300 hover:-translate-y-0.5 cursor-pointer" (click)="navigateTo('schedule')">Agendar Cita</button>
+      </div>
+    </div>
+  </section>
+</div>

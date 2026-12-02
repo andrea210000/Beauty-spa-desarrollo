@@ -1,5 +1,5 @@
 <!-- Componente de Agendar Cita -->
-<div class="relative font-[Nunito Sans] min-h-screen flex flex-col items-center bg-[var(--white-beauty)] text-[var(--dark-beauty-text)] pt-[3vw] pb-[4vw] px-4">
+<div class="relative font-sans min-h-screen flex flex-col items-center bg-brand-petal text-brand-charcoal pt-[3vw] pb-[4vw] px-4">
     <!-- Fondo con la imagen del spa -->
     <div class="absolute inset-0"
         style="background-image: url('/assets/images/schedule-background.jpg'); background-size: cover; background-position: center;">
@@ -25,7 +25,7 @@
           <div class="max-h-[22vh] overflow-y-auto space-y-1 pr-1">
             @for (s of servicios(); track s.idServicios) {
               <label
-                class="flex items-start gap-2 border border-[var(--pink-beauty)] rounded p-2 cursor-pointer hover:bg-pink-50 transition">
+                class="flex items-start gap-2 border border-brand-rose/40 rounded p-2 cursor-pointer hover:bg-pink-50 transition">
                 <input
                   type="checkbox"
                   class="mt-1 accent-[#f9b9d9]"
@@ -53,7 +53,7 @@
       <!-- Selector de fecha -->
       <div class="flex flex-col text-left">
         <p class="text-[0.9vw] pb-[0.4vw] font-semibold">Selecciona fecha</p>
-        <mat-card class="p-0 font-[Nunito Sans]">
+        <mat-card class="p-0 font-sans">
           <mat-calendar [(selected)]="selectedDate"></mat-calendar>
         </mat-card>
       </div>
@@ -64,7 +64,7 @@
         <input
           type="time"
           [(ngModel)]="selectedTime"
-          class="border p-2 rounded-[7px] border-[var(--pink-beauty)] text-[0.85vw] w-full" />
+          class="border p-2 rounded-[7px] border-brand-rose/40 text-[0.85vw] w-full" />
       </div>
 
       <!-- Notas -->
@@ -75,7 +75,7 @@
           rows="2"
           maxlength="255"
           placeholder="Ej: alergias, preferencias..."
-          class="border p-2 rounded-[7px] border-[var(--pink-beauty)] text-[0.85vw] w-full resize-none"></textarea>
+          class="border p-2 rounded-[7px] border-brand-rose/40 text-[0.85vw] w-full resize-none"></textarea>
       </div>
 
       <!-- Selector de método de pago -->
@@ -115,7 +115,7 @@
       } @else {
         <div class="space-y-3">
           @for (c of misCitas(); track c.idCita) {
-            <div class="border border-[var(--pink-beauty)] rounded p-3 flex justify-between items-center">
+            <div class="border border-brand-rose/40 rounded p-3 flex justify-between items-center">
               <div>
                 <p class="text-[0.9vw] font-semibold">Cita N° {{ c.idCita }}</p>
                 <p class="text-[0.8vw] capitalize">{{ getFechaCita(c.fechaHora) }} · {{ getHoraCita(c.fechaHora) }}</p>
