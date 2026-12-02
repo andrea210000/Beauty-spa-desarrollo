@@ -4,7 +4,7 @@ import { ErrorComponent } from './views/shared/error-component/error-component';
 import { LocationComponent } from './views/location-component/location-component';
 import {AboutUsComponent } from './views/about-us-component/about-us-component';
 import {ScheduleComponent } from './views/schedule-component/schedule-component';
-import { ConfirmationComponent } from './views/confirmation-component/confirmation-component';
+import { ConfirmationComponent } from './views/confirmation-component/confirmation.component';
 import {ContactComponent} from './views/contact-component/contact-component';
 import {PaymentComponent} from './views/payment-component/payment-component';
 import {ServicesComponent} from './views/services-component/services-component';
