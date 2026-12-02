@@ -1,0 +1,139 @@
+<div class="min-h-screen bg-[var(--white-beauty)] font-[Nunito Sans] text-[var(--dark-beauty-text)]">
+  <p-toast position="top-right"></p-toast>
+
+  @if (!confirmacion()) {
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+      <div class="mb-8 text-center">
+        <p class="text-xs uppercase tracking-[0.25em] text-[var(--pink-beauty)] font-semibold">Pago seguro</p>
+        <h1 class="text-3xl sm:text-4xl font-bold mt-2">Finaliza tu cita</h1>
+        <p class="text-[var(--dark-beauty-text)] mt-3 max-w-2xl mx-auto">Pago simulado para tu cita en l?nea. Tus datos de tarjeta se validan solo en formato y no se almacenan.</p>
+      </div>
+
+      @if (cargando()) {
+        <div class="bg-white rounded-3xl p-10 text-center shadow-sm"><p class="text-sm">Cargando cita...</p></div>
+      } @else if (cita()) {
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <section class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-sm">
+            <h2 class="text-xl font-bold mb-1">M?todo de pago</h2>
+            <p class="text-sm text-[var(--dark-beauty-text)] mb-6">Pago en l?nea simulado con tarjeta.</p>
+
+            <div class="space-y-3 mb-8">
+              <label class="flex items-center gap-3 p-4 rounded-2xl border cursor-pointer transition border-[var(--pink-beauty)] bg-[var(--white-beauty)]">
+                <input type="radio" name="metodoPago" [value]="8" [checked]="metodoSeleccionado===8" (change)="seleccionarMetodo(8)" class="accent-[var(--pink-beauty)]">
+                <div>
+                  <p class="font-semibold">PAGO EN L?NEA</p>
+                  <p class="text-xs text-[var(--dark-beauty-text)]">Pago simulado con validaci?n de formato.</p>
+                </div>
+              </label>
+            </div>
+
+            <div class="space-y-4">
+              <h3 class="font-semibold text-lg">Datos de tarjeta</h3>
+              <div>
+                <label class="block text-sm font-medium mb-1">Nombre en la tarjeta</label>
+                <input [(ngModel)]="tarjeta.titular" name="titular" type="text" class="w-full rounded-xl border border-[var(--pink-beauty)] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[var(--pink-beauty)]" placeholder="Nombre Apellido">
+              </div>
+              <div>
+                <label class="block text-sm font-medium mb-1">N?mero de tarjeta</label>
+                <input [(ngModel)]="tarjeta.numero" name="numero" type="text" maxlength="19" class="w-full rounded-xl border border-[var(--pink-beauty)] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[var(--pink-beauty)]" placeholder="1234 5678 9012 3456">
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium mb-1">Vencimiento</label>
+                  <input [(ngModel)]="tarjeta.vencimiento" name="vencimiento" type="text" maxlength="5" class="w-full rounded-xl border border-[var(--pink-beauty)] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[var(--pink-beauty)]" placeholder="MM/AA">
+                </div>
+                <div>
+                  <label class="block text-sm font-medium mb-1">CVV</label>
+                  <input [(ngModel)]="tarjeta.cvv" name="cvv" type="password" maxlength="4" class="w-full rounded-xl border border-[var(--pink-beauty)] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[var(--pink-beauty)]" placeholder="123">
+                </div>
+              </div>
+              <p class="text-xs text-[var(--dark-beauty-text)]">Simulaci?n: no se realiza cobro real ni se guarda la tarjeta.</p>
+            </div>
+          </section>
+
+          <aside class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 shadow-sm lg:sticky lg:top-6">
+            <h2 class="text-xl font-bold mb-5">Resumen de la cita</h2>
+            <div class="space-y-4 text-sm">
+              <div class="flex justify-between gap-4 pb-4 border-b border-[var(--pink-beauty)]"><span class="text-[var(--dark-beauty-text)]">N? cita</span><span class="font-semibold">#{{ cita()!.idCita }}</span></div>
+              <div class="flex justify-between gap-4 pb-4 border-b border-[var(--pink-beauty)]"><span class="text-[var(--dark-beauty-text)]">Fecha</span><span class="font-medium text-right capitalize">{{ fechaLegible }}</span></div>
+              <div class="flex justify-between gap-4 pb-4 border-b border-[var(--pink-beauty)]"><span class="text-[var(--dark-beauty-text)]">Hora</span><span class="font-medium">{{ horaLegible }}</span></div>
+              <div class="flex justify-between gap-4 pb-4 border-b border-[var(--pink-beauty)]"><span class="text-[var(--dark-beauty-text)]">Tratamiento</span><span class="font-medium text-right">{{ tratamiento }}</span></div>
+            </div>
+            <div class="mt-5 space-y-2 text-sm">
+              <div class="flex justify-between pt-3 border-t border-[var(--pink-beauty)] text-base font-bold"><span>Total</span><span class="text-[var(--pink-beauty)]">{{ currency(cita()!.total) }}</span></div>
+            </div>
+            <button (click)="pagar()" [disabled]="procesando() || cargando()" class="mt-6 w-full bg-[var(--pink-beauty)] text-white py-3.5 rounded-full font-semibold hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed">
+              {{ procesando() ? 'Procesando pago...' : 'Confirmar pago' }}
+            </button>
+            <p class="text-xs text-[var(--dark-beauty-text)] mt-3 text-center">Al confirmar, tu cita quedar? en estado confirmada.</p>
+          </aside>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
+      <section class="text-center mb-10">
+        <div class="inline-flex items-center justify-center relative mb-6">
+          <div class="w-24 h-24 rounded-full bg-[var(--pink-beauty)] text-[var(--pink-beauty)] flex items-center justify-center shadow-xl shadow-[var(--pink-beauty)]/5"><img src="/assets/images/spa.svg" alt="Beauty Spa" class="h-12 w-12"></div>
+          <div class="absolute -bottom-1 -right-1 w-9 h-9 rounded-full bg-[var(--pink-beauty)] text-white flex items-center justify-center"><img src="/assets/images/check-circle.svg" alt="Confirmado" class="h-5 w-5"></div>
+        </div>
+        <p class="text-xs uppercase tracking-[0.25em] text-[var(--pink-beauty)] font-semibold mb-3">Transacci?n exitosa ? Beauty Spa</p>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-4">?Tu cita ha sido confirmada! Tu momento de bienestar te espera</h1>
+        <p class="text-[var(--dark-beauty-text)] max-w-2xl mx-auto">Tu pago fue recibido y tu cita qued? confirmada correctamente.</p>
+      </section>
+
+      <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm mb-8">
+        <div class="flex flex-col md:flex-row gap-4 md:items-center md:justify-between">
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-full bg-[var(--white-beauty)] text-[var(--dark-beauty-text)] flex items-center justify-center"><img src="/assets/images/check-circle.svg" alt="Confirmaci?n" class="h-6 w-6"></div>
+            <div>
+              <p class="text-xs uppercase tracking-wider text-[var(--dark-beauty-text)] font-semibold">Estado</p>
+              <p class="text-sm sm:text-base">Tu cita <span class="font-semibold text-[var(--pink-beauty)]">#{{ confirmacion()!.idCita }}</span> est? <span class="font-semibold">{{ confirmacion()!.estado }}</span>.</p>
+            </div>
+          </div>
+          <div class="bg-[var(--white-beauty)] rounded-2xl px-4 py-3">
+            <p class="text-xs text-[var(--dark-beauty-text)]">M?todo de pago</p>
+            <p class="font-bold tracking-wider">{{ confirmacion()!.metodoPago }}</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8">
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-sm">
+          <h2 class="text-2xl font-bold mb-5">Resumen de la cita</h2>
+          <div class="space-y-4 text-sm">
+            <div class="flex justify-between gap-4 pb-4 border-b border-[var(--pink-beauty)]"><span class="text-[var(--dark-beauty-text)]">Tratamiento</span><span class="font-medium text-right">{{ confirmacion()!.tratamiento }}</span></div>
+            <div class="flex justify-between gap-4 pb-4 border-b border-[var(--pink-beauty)]"><span class="text-[var(--dark-beauty-text)]">Fecha</span><span class="font-medium text-right capitalize">{{ confirmacion()!.fecha }}</span></div>
+            <div class="flex justify-between gap-4 pb-4 border-b border-[var(--pink-beauty)]"><span class="text-[var(--dark-beauty-text)]">Hora</span><span class="font-medium">{{ confirmacion()!.hora }}</span></div>
+          </div>
+          <div class="mt-5 space-y-2 text-sm bg-[var(--white-beauty)] rounded-2xl p-5">
+            <div class="flex justify-between pt-3 border-t border-[var(--pink-beauty)] text-base font-bold"><span>Total pagado</span><span class="text-[var(--pink-beauty)]">{{ currency(confirmacion()!.total) }}</span></div>
+          </div>
+        </div>
+        <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 shadow-sm space-y-5">
+          <div>
+            <p class="text-xs uppercase tracking-wider text-[var(--dark-beauty-text)] font-semibold">Detalle de la cita</p>
+            <h3 class="text-lg font-bold mt-1">Cita #{{ confirmacion()!.idCita }}</h3>
+          </div>
+          <div class="bg-[var(--white-beauty)] rounded-2xl p-4 text-sm space-y-2">
+            <div class="flex justify-between gap-4"><span class="text-[var(--dark-beauty-text)]">Estado</span><span class="text-right font-semibold">{{ confirmacion()!.estado }}</span></div>
+            <div class="flex justify-between gap-4"><span class="text-[var(--dark-beauty-text)]">M?todo</span><span class="text-right">{{ confirmacion()!.metodoPago }}</span></div>
+          </div>
+          <div class="bg-[var(--pink-beauty)]/40 rounded-2xl p-4 text-sm text-[var(--dark-beauty-text)]">
+            <p class="font-semibold text-[var(--dark-beauty-text)] mb-1">Recomendaci?n</p>
+            <p>Te sugerimos llegar 10 minutos antes para comenzar tu ritual de relajaci?n.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-[var(--white-beauty)] rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row gap-4 items-center justify-between">
+        <div class="flex flex-wrap gap-3">
+          <button (click)="irSchedule()" class="bg-white px-5 py-3 rounded-full font-semibold text-sm shadow-sm hover:text-[var(--pink-beauty)]">Ver mis citas</button>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <button (click)="irInicio()" class="bg-white px-5 py-3 rounded-full font-semibold text-sm shadow-sm">Ir al inicio</button>
+        </div>
+      </section>
+    </div>
+  }
+</div>

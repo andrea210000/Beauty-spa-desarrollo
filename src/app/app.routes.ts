@@ -7,6 +7,7 @@ import {ScheduleComponent } from './views/schedule-component/schedule-component'
 import { ConfirmationComponent } from './views/confirmation-component/confirmation.component';
 import {ContactComponent} from './views/contact-component/contact-component';
 import {PaymentComponent} from './views/payment-component/payment-component';
+import {PaymentCitaComponent} from './views/payment-cita-component/payment-cita-component';
 import {ServicesComponent} from './views/services-component/services-component';
 import { OurProductsComponent } from './views/our-products-component/our-products-component';
 import { LoginComponent } from './views/login-component/login-component';

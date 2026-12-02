@@ -161,7 +161,7 @@ export class ScheduleComponent implements OnInit {
           if (this.selectedMetodoPago === 9) {
             this.router.navigate(['/confirmation'], { queryParams: { idCita: res.idCita } });
           } else {
-            this.router.navigate(['/payment'], { queryParams: { idCita: res.idCita, metodoPago: this.selectedMetodoPago, total: this.totalSeleccionado, tratamiento: nombres || 'Tratamiento', fecha: fechaHora } });
+            this.router.navigate(['/payment-cita'], { queryParams: { idCita: res.idCita } });
           }
         },
         error: (err) => {
