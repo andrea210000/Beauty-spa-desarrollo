@@ -27,7 +27,7 @@
                     </a>
                 </button>
                 @if (session.logueado) {
-                    <!-- SesiÃ³n iniciada: saludo + menÃº de cuenta -->
+                    <!-- Sesión iniciada: saludo + menú de cuenta -->
                     <div class="relative mr-[1vw]">
                         <button class="flex items-center gap-[0.4vw] cursor-pointer" (click)="toggleUserMenu()">
                             <img class="h-[2.5vw]" src="/assets/images/account-icon.png" alt="Mi cuenta">
@@ -42,13 +42,13 @@
                                     (click)="irAMiCuenta()">Mi Cuenta</button>
                                 <button
                                     class="block w-full text-left px-[1vw] py-[0.6vw] text-[0.85vw] font-semibold text-red-600 hover:bg-red-50 cursor-pointer"
-                                    (click)="cerrarSesion()">Cerrar sesiÃ³n</button>
+                                    (click)="cerrarSesion()">Cerrar sesión</button>
                             </div>
                         }
                     </div>
                 } @else {
                     <button class="mr-[1vw]" (click)="navigateTo('login')">
-                        <img class="h-[2.5vw] cursor-pointer" src="/assets/images/account-icon.png" alt="Iniciar sesiÃ³n">
+                        <img class="h-[2.5vw] cursor-pointer" src="/assets/images/account-icon.png" alt="Iniciar sesión">
                     </button>
                 }
                 <!-- BotÃ³n del carrito con badge del total de artÃ­culos -->
@@ -91,7 +91,7 @@
                     </div>
 
                     @if (cartService.items().length === 0) {
-                        <!-- Carrito vacÃ­o -->
+                        <!-- Carrito vacío -->
                         <div class="flex flex-col items-center justify-center h-[24vw] text-gray-400">
                             <img src="/assets/images/shopping-cart.png" alt="" class="h-[6vw] opacity-40 mb-[1vw]">
                             <p class="text-[1.1vw] font-semibold text-gray-500">Tu carrito está vacío</p>
