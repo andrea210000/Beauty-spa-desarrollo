@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
@@ -28,13 +28,13 @@ export class PaymentComponent implements OnInit {
 
   ngOnInit(): void {
     this.route.queryParams.subscribe({
-      next: (params) => {
+      next: (params: { [key: string]: string }) => {
         this.idCita = +params['idCita'] || 0;
         this.metodoPago = +params['metodoPago'] || 8;
         this.total = +params['total'] || 0;
         this.tratamiento = params['tratamiento'] || 'Tratamiento';
       },
-      error: (err) => {
+      error: (err: any) => {
         console.error('Error reading query params', err);
         this.router.navigate(['/schedule']);
       },
@@ -43,11 +43,11 @@ export class PaymentComponent implements OnInit {
 
   confirmarPago(): void {
     this.citaService.confirmarPago(this.idCita).subscribe({
-      next: (res) => {
+      next: (res: { mensaje: string }) => {
         this.messageService.add({ severity: 'success', summary: 'Pago confirmado', detail: res.mensaje, life: 3000 });
         this.router.navigate(['/confirmation'], { queryParams: { idCita: this.idCita } });
       },
-      error: (err) => {
+      error: (err: any) => {
         this.messageService.add({ severity: 'error', summary: 'Error al confirmar pago', detail: err?.error?.mensaje ?? 'Intente de nuevo', life: 3000 });
       },
     });
