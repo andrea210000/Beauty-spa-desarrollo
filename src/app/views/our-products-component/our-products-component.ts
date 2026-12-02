@@ -1,7 +1,7 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { ToastModule } from 'primeng/toast';
 import { MessageService } from 'primeng/api';
 import { ProductService, Producto } from '../../services/product.service';
@@ -12,7 +12,7 @@ import { SessionService } from '../../services/session.service';
 @Component({
   selector: 'app-our-products-component',
   standalone: true,
-  imports: [CommonModule, ToastModule, FormsModule],
+  imports: [CommonModule, ToastModule, FormsModule, RouterLink],
   providers: [MessageService],
   templateUrl: './our-products-component.html',
   styleUrl: './our-products-component.css',
@@ -22,7 +22,7 @@ export class OurProductsComponent implements OnInit {
   private cartService = inject(CartService);
   private resenaService = inject(ResenaService);
   public session = inject(SessionService);
-  private router = inject(Router);
+  public router = inject(Router);
   private messageService = inject(MessageService);
 
   cargando = signal(false);

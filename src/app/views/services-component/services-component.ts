@@ -1,7 +1,7 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { ToastModule } from 'primeng/toast';
 import { MessageService } from 'primeng/api';
 import { Servicio, ServicioService } from '../../services/servicio.service';
@@ -13,7 +13,7 @@ interface CategoriaServicios { nombre: string; servicios: Servicio[]; }
 @Component({
   selector: 'app-services-component',
   standalone: true,
-  imports: [CommonModule, ToastModule, FormsModule],
+  imports: [CommonModule, ToastModule, FormsModule, RouterLink],
   providers: [MessageService],
   templateUrl: './services-component.html',
   styleUrl: './services-component.css',
@@ -22,7 +22,7 @@ export class ServicesComponent implements OnInit {
   private servicioService = inject(ServicioService);
   private resenaService = inject(ResenaService);
   public session = inject(SessionService);
-  private router = inject(Router);
+  public router = inject(Router);
   private messageService = inject(MessageService);
 
   cargando = signal(false);
