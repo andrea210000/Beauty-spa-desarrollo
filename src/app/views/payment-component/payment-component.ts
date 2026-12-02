@@ -34,7 +34,7 @@ export class PaymentComponent implements OnInit {
         this.total = +params['total'] || 0;
         this.tratamiento = params['tratamiento'] || 'Tratamiento';
       },
-      error: (err) => {
+      error: (err: any) => {
         console.error('Error reading query params', err);
         this.router.navigate(['/schedule']);
       },
@@ -43,12 +43,12 @@ export class PaymentComponent implements OnInit {
 
   confirmarPago(): void {
     this.citaService.confirmarPago(this.idCita).subscribe({
-      next: (res) => {
+      next: (res: { mensaje: string }) => {
         this.messageService.add({ severity: 'success', summary: 'Pago confirmado', detail: res.mensaje, life: 3000 });
         this.router.navigate(['/confirmation'], { queryParams: { idCita: this.idCita } });
       },
-      error: (err) => {
-        this.messageService.add({ severity: 'error', summary: 'Error al confirmar pago', detail: err?.mensaje ?? 'Intente de nuevo', life: 3000 });
+      error: (err: any) => {
+        this.messageService.add({ severity: 'error', summary: 'Error al confirmar pago', detail: err?.error?.mensaje ?? 'Intente de nuevo', life: 3000 });
       },
     });
   }
