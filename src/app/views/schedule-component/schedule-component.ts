@@ -157,7 +157,14 @@ export class ScheduleComponent implements OnInit {
           this.messageService.add({ severity: 'success', summary: '¡Cita agendada!', detail: `N° ${res.idCita} registrada. Te esperamos.`, life: 4000 });
           this.limpiarFormulario();
           this.cargarMisCitas();
-          this.router.navigate(['/confirmation'], { queryParams: { idCita: res.idCita } });
+          this.router.navigate(['/payment'], {
+            queryParams: {
+              idCita: res.idCita,
+              metodoPago: this.selectedMetodoPago,
+              total: this.totalSeleccionado,
+              tratamiento: 'Tratamiento Holístico'
+            }
+          });
         },
         error: (err) => {
           console.error('Error al agendar', err);

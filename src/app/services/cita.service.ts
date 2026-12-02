@@ -48,4 +48,11 @@ export class CitaService {
   cancelarCita(idCita: number): Observable<string> {
     return this.http.put(`${this.apiUrl}api/Cita/CancelarCita/${idCita}`, {}, { responseType: 'text' });
   }
+
+  confirmarPago(idCita: number): Observable<{ mensaje: string }> {
+    return this.http.patch<{ mensaje: string }>(
+      `${this.apiUrl}api/Cita/ConfirmarPago/${idCita}`,
+      {}
+    );
+  }
 }
