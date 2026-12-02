@@ -13,6 +13,7 @@
             <a class="cursor-pointer" (click)="navigateTo('products')">Productos</a>
             <a class="cursor-pointer" (click)="navigateTo('about-us')">Nosotros</a>
             <a class="cursor-pointer" (click)="navigateTo('contact')">Contactanos</a>
+            <a class="cursor-pointer" *ngIf="session.rol() === '1'" (click)="navigateTo('/admin')">Admin</a>
             <a class="cursor-pointer" (click)="navigateTo('location')">Ubicanos</a>
         </nav>
         <!-- Esta es la seccion de botones e interacciones (login, carrito, redes sociales) -->
