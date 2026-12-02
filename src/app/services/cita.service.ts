@@ -16,6 +16,8 @@ export interface Cita {
   fechaHora: string;
   idEstado: number;
   estadoNombre: string;
+  idMetodoPago?: number | null;
+  metodoPagoNombre?: string | null;
   notas: string | null;
   total: number;
   servicios: CitaServicio[];

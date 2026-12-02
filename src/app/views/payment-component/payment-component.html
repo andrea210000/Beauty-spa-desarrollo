@@ -1,45 +1,55 @@
-<div class="min-h-screen bg-[var(--white-beauty)] font-[Nunito Sans] text-[var(--dark-beauty-text)]">
+<div class="min-h-screen bg-brand-petal font-sans text-brand-charcoal px-4 py-10 relative overflow-x-hidden">
   <p-toast position="top-right"></p-toast>
+  <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+    <div class="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-brand-rose/5 blur-3xl"></div>
+    <div class="absolute top-1/2 -left-48 w-96 h-96 rounded-full bg-brand-berry/5 blur-3xl"></div>
+  </div>
 
-  <div class="max-w-md mx-auto px-4 py-8">
-    <div class="bg-white rounded-3xl p-8 shadow-sm text-center">
-      <div class="w-16 h-16 rounded-2xl bg-brand-berry/10 flex items-center justify-center mx-auto mb-4">
-        <svg class="w-8 h-8 text-brand-berry" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24">
-          <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
-        </svg>
-      </div>
+  <div class="relative z-10 max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="bg-white rounded-3xl border border-brand-border/80 shadow-soft-card p-6 sm:p-8">
+      <p class="text-xs uppercase tracking-widest font-semibold text-brand-berry mb-2">Pasarela de pago simulada</p>
+      <h1 class="font-serif text-2xl sm:text-3xl font-medium text-brand-charcoal">Completa tu pago</h1>
+      <p class="text-sm text-brand-muted mt-2">Ingresa los datos para simular el pago en l?nea y confirmar tu cita.</p>
 
-      <h2 class="text-2xl font-bold text-[var(--dark-beauty-text)] mb-2">Pago de Cita</h2>
-      <p class="text-[var(--dark-beauty-text)] mb-6">Gracias por elegir Beauty Spa.</p>
-
-      <div class="grid grid-cols-2 gap-4 mb-6">
+      <div class="mt-6 space-y-4">
         <div>
-          <p class="text-xs text-[var(--dark-beauty-text)] uppercase tracking-widest">Número de cita</p>
-          <p class="text-2xl font-semibold text-brand-berry" #citaId>#{{ idCita }}</p>
+          <label class="text-xs text-brand-muted block mb-1">Nombre en la tarjeta</label>
+          <input [(ngModel)]="cardName" class="w-full border border-brand-border rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-rose" placeholder="Como aparece en la tarjeta">
         </div>
         <div>
-          <p class="text-xs text-[var(--dark-beauty-text)] uppercase tracking-widest">Método de pago</p>
-          <p class="text-2xl font-semibold" [class.text-brand-berry]="metodoPago === 8" [class.text-brand-green]="metodoPago === 9">
-            {{ metodoPago === 8 ? 'Pago en línea' : 'Cancelación presencial' }}
-          </p>
+          <label class="text-xs text-brand-muted block mb-1">N?mero de tarjeta</label>
+          <input [(ngModel)]="cardNumber" maxlength="19" class="w-full border border-brand-border rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-rose" placeholder="0000 0000 0000 0000">
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="text-xs text-brand-muted block mb-1">Vencimiento</label>
+            <input [(ngModel)]="cardExpiry" maxlength="5" class="w-full border border-brand-border rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-rose" placeholder="MM/AA">
+          </div>
+          <div>
+            <label class="text-xs text-brand-muted block mb-1">CVV</label>
+            <input [(ngModel)]="cardCvv" maxlength="4" type="password" class="w-full border border-brand-border rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-rose" placeholder="123">
+          </div>
         </div>
       </div>
 
-      <div class="mb-6">
-        <p class="text-xs text-[var(--dark-beauty-text)] uppercase tracking-widest">Tratamiento</p>
-        <p class="text-2xl font-medium text-[var(--dark-beauty-text)]">{{ tratamiento }}</p>
-      </div>
-
-      <div>
-        <p class="text-xs text-[var(--dark-beauty-text)] uppercase tracking-widest">Total</p>
-        <p class="text-3xl font-bold text-brand-berry">${{ total | number:'1.0-0' }} COP</p>
-      </div>
-
-      <button
-        (click)="confirmarPago()"
-        class="w-full px-6 py-3 rounded-full bg-brand-berry hover:bg-brand-berryHover text-white text-sm font-medium shadow-button transition-colors focus:outline-none focus:ring-2 focus:ring-brand-berry focus:ring-offset-2">
-        Confirmar pago simulado
+      <button (click)="pagar()" [disabled]="procesando" class="mt-6 w-full px-7 py-3 rounded-full bg-brand-berry hover:bg-brand-berryHover disabled:opacity-60 text-white text-sm font-medium tracking-wide shadow-button transition-all duration-200">
+        {{ procesando ? 'Procesando pago...' : 'Pagar y confirmar cita' }}
       </button>
+      <p class="text-[11px] text-brand-muted mt-3 text-center">Pago simulado: no se realiza cobro real.</p>
+    </div>
+
+    <div class="bg-white rounded-3xl border border-brand-border/80 shadow-soft-card p-6 sm:p-8">
+      <h2 class="font-serif text-xl font-medium text-brand-charcoal mb-4">Resumen de la cita</h2>
+      <div class="bg-brand-petal rounded-2xl p-5 border border-brand-border/70 space-y-4 text-sm">
+        <div class="flex justify-between"><span class="text-brand-muted">N? cita</span><span class="font-medium">#{{ idCita }}</span></div>
+        <div class="flex justify-between"><span class="text-brand-muted">Fecha y hora</span><span class="font-medium text-right">{{ fechaLegible }}</span></div>
+        <div class="flex justify-between gap-4"><span class="text-brand-muted">Tratamiento</span><span class="font-medium text-right">{{ tratamiento }}</span></div>
+        <div class="flex justify-between"><span class="text-brand-muted">M?todo</span><span class="font-medium">Pago en l?nea</span></div>
+        <div class="pt-3 border-t border-brand-border/60 flex justify-between items-center">
+          <span class="text-brand-muted">Total</span>
+          <span class="text-lg font-semibold text-brand-berry">${{ total | number:'1.0-0' }} COP</span>
+        </div>
+      </div>
     </div>
   </div>
 </div>

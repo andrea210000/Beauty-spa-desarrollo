@@ -1,44 +1,54 @@
-<div class="min-h-screen bg-[var(--white-beauty)] font-[Nunito Sans] text-[var(--dark-beauty-text)] px-4 py-10">
-  <div class="max-w-2xl mx-auto bg-white rounded-3xl shadow-sm p-8 border border-[#EFE7E4]" *ngIf="cita as c">
-    <div class="text-center mb-8">
-      <div class="w-14 h-14 mx-auto rounded-full bg-green-100 text-green-700 flex items-center justify-center mb-3">
-        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </div>
-      <h1 class="text-2xl font-bold">¡Cita confirmada!</h1>
-      <p class="text-sm text-gray-500 mt-1">Gracias por confiar en Beauty Spa.</p>
-    </div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-      <div class="p-4 rounded-xl bg-[#FFF7FA] border border-[#F3DCE8]">
-        <p class="text-xs text-gray-500">Número de cita</p>
-        <p class="font-semibold">#{{ c.idCita }}</p>
-      </div>
-      <div class="p-4 rounded-xl bg-[#FFF7FA] border border-[#F3DCE8]">
-        <p class="text-xs text-gray-500">Estado</p>
-        <p class="font-semibold">{{ c.estadoNombre }}</p>
-      </div>
-      <div class="p-4 rounded-xl bg-[#FFF7FA] border border-[#F3DCE8]">
-        <p class="text-xs text-gray-500">Fecha</p>
-        <p class="font-semibold">{{ c.fechaHora | date:'EEEE, d \'de\' MMMM' }}</p>
-      </div>
-      <div class="p-4 rounded-xl bg-[#FFF7FA] border border-[#F3DCE8]">
-        <p class="text-xs text-gray-500">Hora</p>
-        <p class="font-semibold">{{ hora }}</p>
-      </div>
-      <div class="p-4 rounded-xl bg-[#FFF7FA] border border-[#F3DCE8] sm:col-span-2">
-        <p class="text-xs text-gray-500">Tratamiento</p>
-        <p class="font-semibold">{{ tratamiento }}</p>
-        <p class="text-xs text-gray-500 mt-1" *ngIf="duracion">Duración estimada: {{ duracion }} min</p>
-      </div>
-      <div class="p-4 rounded-xl bg-[#FFF7FA] border border-[#F3DCE8] sm:col-span-2">
-        <p class="text-xs text-gray-500">Total</p>
-        <p class="text-xl font-bold text-[#C2185B]">${{ c.total | number:'1.0-0' }} COP</p>
-      </div>
-    </div>
-
-    <div class="mt-8 flex gap-3 justify-center">
-      <a routerLink="/schedule" class="px-5 py-2 rounded-full border border-[#F3DCE8] hover:bg-[#FFF7FA]">Ver mis citas</a>
-      <a routerLink="/" class="px-5 py-2 rounded-full bg-[#C2185B] text-white hover:opacity-90">Volver al inicio</a>
-    </div>
+<div class="min-h-full bg-brand-petal font-sans text-brand-charcoal antialiased flex flex-col justify-between selection:bg-brand-roseSoft selection:text-brand-berry relative overflow-x-hidden" *ngIf="cita as c">
+  <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+    <div class="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-brand-rose/5 blur-3xl"></div>
+    <div class="absolute top-1/2 -left-48 w-96 h-96 rounded-full bg-brand-berry/5 blur-3xl"></div>
   </div>
+
+  <header class="relative z-10 w-full pt-8 pb-4 flex justify-center items-center">
+    <div class="flex items-center space-x-2 text-brand-berry">
+      <svg class="w-6 h-6 stroke-current fill-none stroke-[1.5]" viewBox="0 0 24 24"><path d="M12 3c-1.5 3-3.5 5.5-6 6.5 2.5 1 4.5 3.5 6 6.5 1.5-3 3.5-5.5 6-6.5-2.5-1-4.5-3.5-6-6.5z" stroke-linejoin="round"></path><circle class="fill-current" cx="12" cy="12" r="1.5"></circle></svg>
+      <span class="font-serif text-lg tracking-wider font-medium text-brand-charcoal uppercase text-[15px]">Beauty Spa</span>
+    </div>
+  </header>
+
+  <main class="relative z-10 flex-1 flex items-center justify-center px-4 py-6 sm:py-10">
+    <div class="w-full max-w-xl bg-white rounded-3xl border border-brand-border/80 shadow-soft-card p-6 sm:p-10 transition-all">
+      <div class="flex flex-col items-center text-center">
+        <div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-brand-roseSoft flex items-center justify-center text-brand-berry mb-5 border border-brand-rose/20 shadow-inner">
+          <svg class="w-8 h-8 sm:w-10 sm:h-10 text-brand-berry" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <span class="absolute -bottom-1 -right-1 flex h-4 w-4"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-rose opacity-75"></span><span class="relative inline-flex rounded-full h-4 w-4 bg-brand-berry"></span></span>
+        </div>
+        <span class="text-xs uppercase tracking-widest font-semibold text-brand-berry mb-1.5">{{ esOnline ? 'Pago Exitoso ? Transacci?n Aprobada' : 'Reserva Registrada ? Pago en Spa' }}</span>
+        <h1 class="font-serif text-2xl sm:text-3xl font-medium text-brand-charcoal tracking-tight">?Tu Cita ha Sido Confirmada!</h1>
+        <p class="text-sm text-brand-muted mt-2 max-w-md font-light leading-relaxed">Gracias por confiar en Beauty Spa. Hemos preparado todo para brindarte una experiencia de bienestar.</p>
+      </div>
+
+      <div class="mt-8 bg-brand-petal rounded-2xl p-5 sm:p-6 border border-brand-border/70 space-y-4">
+        <div class="flex items-center justify-between pb-3.5 border-b border-brand-border/60 text-xs sm:text-sm">
+          <div><span class="text-brand-muted text-xs block">N?mero de Cita</span><span class="font-mono font-medium text-brand-charcoal tracking-wider text-sm">#CIT-{{ c.idCita }}</span></div>
+          <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium" [ngClass]="esOnline ? 'bg-[#EBF7EE] text-[#1E7E34] border border-[#C3E6CB]' : 'bg-amber-50 text-amber-700 border border-amber-200'">
+            <span class="w-1.5 h-1.5 rounded-full mr-1.5" [ngClass]="esOnline ? 'bg-[#28A745]' : 'bg-amber-500'"></span>{{ c.estadoNombre }}
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left pt-1">
+          <div class="flex items-start space-x-3"><div class="p-2 rounded-xl bg-white border border-brand-border/80 text-brand-berry shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div><p class="text-xs text-brand-muted">Fecha reservada</p><p class="text-sm font-medium text-brand-charcoal capitalize">{{ fecha }}</p></div></div>
+          <div class="flex items-start space-x-3"><div class="p-2 rounded-xl bg-white border border-brand-border/80 text-brand-berry shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div><p class="text-xs text-brand-muted">Hora asignada</p><p class="text-sm font-medium text-brand-charcoal">{{ hora }}</p></div></div>
+          <div class="flex items-start space-x-3 sm:col-span-2"><div class="p-2 rounded-xl bg-white border border-brand-border/80 text-brand-berry shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div><p class="text-xs text-brand-muted">Tratamiento</p><p class="text-sm font-medium text-brand-charcoal">{{ tratamiento }}</p><p class="text-xs text-brand-muted/80 mt-0.5" *ngIf="duracion">Duraci?n estimada: {{ duracion }} minutos</p></div></div>
+          <div class="flex items-start space-x-3"><div class="p-2 rounded-xl bg-white border border-brand-border/80 text-brand-berry shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div><p class="text-xs text-brand-muted">M?todo de pago</p><p class="text-sm font-medium text-brand-charcoal">{{ c.metodoPagoNombre || (esOnline ? 'Pago en l?nea' : 'Cancelaci?n presencial') }}</p></div></div>
+          <div class="flex items-start space-x-3"><div class="p-2 rounded-xl bg-white border border-brand-border/80 text-brand-berry shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div><p class="text-xs text-brand-muted">Total</p><p class="text-sm font-semibold text-brand-berry">${{ c.total | number:'1.0-0' }} COP</p></div></div>
+        </div>
+
+        <div class="pt-3 border-t border-brand-border/60 flex items-center text-[11px] sm:text-xs text-brand-muted">
+          <svg class="w-3.5 h-3.5 text-brand-rose mr-1.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path clip-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" fill-rule="evenodd"></path></svg>
+          Te sugerimos llegar 10 minutos antes para comenzar tu ritual de relajaci?n.
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <a routerLink="/schedule" class="w-full sm:w-auto px-7 py-3 rounded-full bg-brand-berry hover:bg-brand-berryHover text-white text-sm font-medium tracking-wide shadow-button transition-all duration-200 text-center">Ver mis citas</a>
+        <a routerLink="/" class="w-full sm:w-auto px-6 py-3 rounded-full bg-white hover:bg-brand-cream text-brand-charcoal text-sm font-medium border border-brand-border transition-all duration-200 text-center">Volver al inicio</a>
+      </div>
+    </div>
+  </main>
 </div>

@@ -8,6 +8,18 @@
 /* Nunito Sans es la fuente de TODO el sitio */
 @theme {
   --font-sans: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Noto Serif", serif;
+  --color-brand-berry: #AC2D5E;
+  --color-brand-berryHover: #8e234c;
+  --color-brand-rose: #F06292;
+  --color-brand-roseSoft: #FDF2F4;
+  --color-brand-petal: #FCF9F8;
+  --color-brand-cream: #F7F3F1;
+  --color-brand-charcoal: #2D2926;
+  --color-brand-muted: #7C7470;
+  --color-brand-border: #EFE7E4;
+  --shadow-soft-card: 0 10px 30px -5px rgba(172,45,94,0.05), 0 4px 12px -2px rgba(45,41,38,0.03);
+  --shadow-button: 0 4px 14px 0 rgba(172,45,94,0.25);
 }
 
 body {
