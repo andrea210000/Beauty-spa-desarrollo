@@ -1,15 +1,15 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ToastModule } from 'primeng/toast';
 import { Cita, CitaService } from '../../services/cita.service';
 
 @Component({
   selector: 'app-confirmation-component',
   standalone: true,
-  imports: [CommonModule, ToastModule, RouterLink],
+  imports: [CommonModule, ToastModule],
   templateUrl: './confirmation.component.html',
-
+  styleUrls: ['./confirmation.component.css'],
 })
 export class ConfirmationComponent implements OnInit {
   private route = inject(ActivatedRoute);

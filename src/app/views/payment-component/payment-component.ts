@@ -5,7 +5,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { ToastModule } from 'primeng/toast';
 import { MessageService } from 'primeng/api';
 import { CitaService } from '../../services/cita.service';
-
+import { environment } from '../../environments/environments';
 
 @Component({
   selector: 'app-payment-component',
