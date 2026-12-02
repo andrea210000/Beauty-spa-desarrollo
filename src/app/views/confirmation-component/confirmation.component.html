@@ -1,140 +1,44 @@
-<!-- Confirmation Card Section -->
-<div class="relative font-[Nunito Sans] min-h-screen flex flex-col items-center bg-[var(--white-beauty)] text-[var(--dark-beauty-text)] pt-[3vw] pb-[4vw] px-4">
-  <!-- Fondo con la imagen del spa -->
-  <div class="absolute inset-0"
-      style="background-image: url('/assets/images/schedule-background.jpg'); background-size: cover; background-position: center;">
-  </div>
-  <!-- Velo claro sobre la foto para que el contenido se lea bien -->
-  <div class="absolute inset-0 bg-white/70"></div>
-
-  <p-toast position="top-right"></p-toast>
-
-  <div class="relative z-10 flex flex-col lg:flex-row gap-[2vw] items-start">
-
-    <!-- ============ Confirmation Card ============ -->
-    <div class="text-center p-5 rounded shadow-md w-full lg:w-[24vw] m-[1vw] bg-white">
-      <h1 class="text-[1.2vw] font-semibold mb-4">Agenda tu cita</h1>
-
-      <!-- Resumen de la cita -->
-      <div class="bg-brand-petal rounded-2xl p-5 sm:p-6 border border-brand-border/70 mt-4">
-        <!-- Éxito -->
-        <div class="flex flex-col items-center text-center">
-          <svg class="w-12 h-12 mx-auto mb-4 text-brand-berry" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24">
-            <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
-          </svg>
-          <span class="text-2xl font-bold text-brand-charcoal mt-2">¡Cita confirmada!</span>
-        </div>
-
-        <!-- Datos de la cita -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left pt-4">
-          <!-- Número de cita -->
-          <div class="flex items-start space-x-3">
-            <div class="p-2 rounded-xl bg-white border border-brand-border/80 text-brand-berry shrink-0">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
-                <path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"></path>
-              </svg>
-            </div>
-            <div>
-              <p class="text-xs text-brand-muted">Número de cita</p>
-              <p class="text-sm font-medium text-brand-charcoal">#{{ cita.idCita }}</p>
-            </div>
-          </div>
-
-          <!-- Fecha -->
-          <div class="flex items-start space-x-3">
-            <div class="p-2 rounded-xl bg-white border border-brand-border/80 text-brand-berry shrink-0">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
-                <path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"></path>
-              </svg>
-            </div>
-            <div>
-              <p class="text-xs text-brand-muted">Fecha</p>
-              <p class="text-sm font-medium text-brand-charcoal">{{ cita.fechaHora | date:'EEEE, d \'de' MMMM' }}</p>
-            </div>
-          </div>
-
-          <!-- Hora -->
-          <div class="flex items-start space-x-3">
-            <div class="p-2 rounded-xl bg-white border border-brand-border/80 text-brand-berry shrink-0">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
-                <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"></path>
-              </svg>
-            </div>
-            <div>
-              <p class="text-xs text-brand-muted">Hora</p>
-              <p class="text-sm font-medium text-brand-charcoal">{{ cita.hora }}</p>
-            </div>
-          </div>
-
-          <!-- Tratamiento -->
-          <div class="flex items-start space-x-3 sm:col-span-2">
-            <div class="p-2 rounded-xl bg-white border border-brand-border/80 text-brand-berry shrink-0">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
-                <path d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" stroke-linecap="round" stroke-linejoin="round"></path>
-              </svg>
-            </div>
-            <div>
-              <p class="text-xs text-brand-muted">Tratamiento</p>
-              <p class="text-sm font-medium text-brand-charcoal">{{ cita.tratamiento }}</p>
-              <p class="text-xs text-brand-muted/80 mt-0.5">Duración: {{ cita.duracion }} minutos</p>
-            </div>
-          </div>
-
-          <!-- Total -->
-          <div class="flex items-start space-x-3">
-            <div class="p-2 rounded-xl bg-white border border-brand-border/80 text-brand-berry shrink-0">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
-                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"></path>
-              </svg>
-            </div>
-            <div>
-              <p class="text-xs text-brand-muted">Total</p>
-              <p class="text-sm font-semibold text-brand-berry">${{ cita.total | number:'1.0-0' }} COP</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Mensaje de bienvenida -->
-        <p class="text-sm text-brand-muted mt-4 text-center">
-          Gracias por confiar en Beauty Spa. Te esperamos para una experiencia de bienestar única.
-        </p>
+<div class="min-h-screen bg-[var(--white-beauty)] font-[Nunito Sans] text-[var(--dark-beauty-text)] px-4 py-10">
+  <div class="max-w-2xl mx-auto bg-white rounded-3xl shadow-sm p-8 border border-[#EFE7E4]" *ngIf="cita as c">
+    <div class="text-center mb-8">
+      <div class="w-14 h-14 mx-auto rounded-full bg-green-100 text-green-700 flex items-center justify-center mb-3">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
-
-      <!-- Botones de acción -->
-      <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
-        <button
-          class="w-full sm:w-auto px-7 py-3 rounded-full bg-brand-berry hover:bg-brand-berryHover text-white text-sm font-medium tracking-wide shadow-button transition-all duration-200 flex items-center justify-center space-x-2 focus:outline-none focus:ring-2 focus:ring-brand-berry focus:ring-offset-2"
-          type="button">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
-            <path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"></path>
-          </svg>
-          <span>Guardar en calendario</span>
-        </button>
-        <button
-          class="w-full sm:w-auto px-6 py-3 rounded-full bg-white hover:bg-brand-cream text-brand-charcoal text-sm font-medium border border-brand-border transition-all duration-200 flex items-center justify-center space-x-2 focus:outline-none focus:ring-2 focus:ring-brand-rose"
-          type="button">
-          <svg class="w-4 h-4 text-brand-muted" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
-            <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" stroke-linecap="round" stroke-linejoin="round"></path>
-          </svg>
-          <span>Descargar comprobante</span>
-        </button>
-      </div>
-
-      <!-- Enlace de navegación -->
-      <p class="mt-4 text-center text-xs text-brand-muted/80">
-        <a class="inline-flex items-center text-xs font-medium text-brand-hover hover:text-brand-berry transition-colors" href="#">
-          <span>Volver al inicio</span>
-          <svg class="w-3.5 h-3.5 ml-1" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
-            <path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path>
-          </svg>
-        </a>
-      </p>
+      <h1 class="text-2xl font-bold">�Cita confirmada!</h1>
+      <p class="text-sm text-gray-500 mt-1">Gracias por confiar en Beauty Spa.</p>
     </div>
 
-    <!-- ============ Mis citas (lado) ============ -->
-    <div class="text-left p-5 rounded shadow-md w-full lg:w-[38vw] m-[1vw] bg-white">
-      <h2 class="text-[1.1vw] font-semibold mb-4">Mis citas</h2>
-      <p class="text-[0.85vw] text-gray-500">Aún no tienes citas agendadas.</p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="p-4 rounded-xl bg-[#FFF7FA] border border-[#F3DCE8]">
+        <p class="text-xs text-gray-500">N�mero de cita</p>
+        <p class="font-semibold">#{{ c.idCita }}</p>
+      </div>
+      <div class="p-4 rounded-xl bg-[#FFF7FA] border border-[#F3DCE8]">
+        <p class="text-xs text-gray-500">Estado</p>
+        <p class="font-semibold">{{ c.estadoNombre }}</p>
+      </div>
+      <div class="p-4 rounded-xl bg-[#FFF7FA] border border-[#F3DCE8]">
+        <p class="text-xs text-gray-500">Fecha</p>
+        <p class="font-semibold">{{ c.fechaHora | date:'EEEE, d \'de\' MMMM' }}</p>
+      </div>
+      <div class="p-4 rounded-xl bg-[#FFF7FA] border border-[#F3DCE8]">
+        <p class="text-xs text-gray-500">Hora</p>
+        <p class="font-semibold">{{ hora }}</p>
+      </div>
+      <div class="p-4 rounded-xl bg-[#FFF7FA] border border-[#F3DCE8] sm:col-span-2">
+        <p class="text-xs text-gray-500">Tratamiento</p>
+        <p class="font-semibold">{{ tratamiento }}</p>
+        <p class="text-xs text-gray-500 mt-1" *ngIf="duracion">Duraci�n estimada: {{ duracion }} min</p>
+      </div>
+      <div class="p-4 rounded-xl bg-[#FFF7FA] border border-[#F3DCE8] sm:col-span-2">
+        <p class="text-xs text-gray-500">Total</p>
+        <p class="text-xl font-bold text-[#C2185B]">${{ c.total | number:'1.0-0' }} COP</p>
+      </div>
+    </div>
+
+    <div class="mt-8 flex gap-3 justify-center">
+      <a routerLink="/schedule" class="px-5 py-2 rounded-full border border-[#F3DCE8] hover:bg-[#FFF7FA]">Ver mis citas</a>
+      <a routerLink="/" class="px-5 py-2 rounded-full bg-[#C2185B] text-white hover:opacity-90">Volver al inicio</a>
     </div>
   </div>
 </div>

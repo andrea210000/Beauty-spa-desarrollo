@@ -1,32 +1,43 @@
-import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
-import { Cita } from '../../services/cita.service';
+import { Component, OnInit, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { Cita, CitaService } from '../../services/cita.service';
 
 @Component({
   selector: 'app-confirmation-component',
   standalone: true,
+  imports: [CommonModule, RouterLink],
   templateUrl: './confirmation.component.html',
-  styleUrls: ['./confirmation.component.css'],
 })
 export class ConfirmationComponent implements OnInit {
-  cita: any = {};
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
+  private citaService = inject(CitaService);
 
-  constructor(private route: ActivatedRoute, private router: Router) {}
+  cita: Cita | null = null;
 
   ngOnInit(): void {
-    const idCita = this.route.snapshot.queryParamMap.get('idCita');
-    if (idCita) {
-      this.citaService.misCitas().subscribe({
-        next: (citas) => {
-          this.cita = citas.find((c: any) => c.idCita == +idCita);
-        },
-        error: (err) => {
-          console.error('Error fetching cita', err);
-          this.router.navigate(['/schedule']);
-        },
-      });
-    } else {
-      this.router.navigate(['/schedule']);
-    }
+    const idCita = +(this.route.snapshot.queryParamMap.get('idCita') ?? 0);
+    if (!idCita) { this.router.navigate(['/schedule']); return; }
+
+    this.citaService.misCitas().subscribe({
+      next: (citas: Cita[]) => {
+        this.cita = citas.find((c: Cita) => c.idCita === idCita) ?? null;
+        if (!this.cita) this.router.navigate(['/schedule']);
+      },
+      error: () => this.router.navigate(['/schedule']),
+    });
+  }
+
+  get tratamiento(): string {
+    return this.cita?.servicios?.length ? this.cita.servicios.map((s) => s.nombre).join(', ') : 'Tratamiento';
+  }
+
+  get hora(): string {
+    return this.cita?.fechaHora ? new Date(this.cita.fechaHora).toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' }) : '';
+  }
+
+  get duracion(): number {
+    return this.cita?.servicios?.length ? this.cita.servicios.length * 60 : 0;
   }
 }

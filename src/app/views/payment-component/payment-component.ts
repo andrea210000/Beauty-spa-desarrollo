@@ -1,11 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router, ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ToastModule } from 'primeng/toast';
 import { MessageService } from 'primeng/api';
 import { CitaService } from '../../services/cita.service';
-import { environment } from '../../environments/environments';
 
 @Component({
   selector: 'app-payment-component',
@@ -28,26 +27,28 @@ export class PaymentComponent implements OnInit {
 
   ngOnInit(): void {
     this.route.queryParams.subscribe({
-      next: (params) => {
-        this.idCita = +params['idCita'] || 0;
-        this.metodoPago = +params['metodoPago'] || 8;
-        this.total = +params['total'] || 0;
+      next: (params: Record<string, string>) => {
+        this.idCita = +(params['idCita'] ?? 0);
+        this.metodoPago = +(params['metodoPago'] ?? 8);
+        this.total = +(params['total'] ?? 0);
         this.tratamiento = params['tratamiento'] || 'Tratamiento';
+        if (!this.idCita) this.router.navigate(['/schedule']);
       },
-      error: (err) => {
-        console.error('Error reading query params', err);
-        this.router.navigate(['/schedule']);
-      },
+      error: () => this.router.navigate(['/schedule']),
     });
   }
 
   confirmarPago(): void {
+    if (this.metodoPago === 9) {
+      this.router.navigate(['/confirmation'], { queryParams: { idCita: this.idCita } });
+      return;
+    }
     this.citaService.confirmarPago(this.idCita).subscribe({
-      next: (res) => {
-        this.messageService.add({ severity: 'success', summary: 'Pago confirmado', detail: res.mensaje, life: 3000 });
-        this.router.navigate(['/confirmation'], { queryParams: { idCita: this.idCita } });
+      next: (res: { mensaje: string }) => {
+        this.messageService.add({ severity: 'success', summary: 'Pago confirmado', detail: res.mensaje, life: 2500 });
+        setTimeout(() => this.router.navigate(['/confirmation'], { queryParams: { idCita: this.idCita } }), 800);
       },
-      error: (err) => {
+      error: (err: { error?: { mensaje?: string } }) => {
         this.messageService.add({ severity: 'error', summary: 'Error al confirmar pago', detail: err?.error?.mensaje ?? 'Intente de nuevo', life: 3000 });
       },
     });
