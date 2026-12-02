@@ -1,18 +1,29 @@
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChildren, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Resena, ResenaService, ResumenResenas } from '../../services/resena.service';
+import { ProductService, Producto } from '../../services/product.service';
+import { ServicioService, Servicio } from '../../services/servicio.service';
+import { SessionService } from '../../services/session.service';
+import { ToastModule } from 'primeng/toast';
+import { MessageService } from 'primeng/api';
 
 @Component({
   selector: 'app-home-component',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule, ToastModule],
+  providers: [MessageService],
   templateUrl: './home-component.html',
   styleUrl: './home-component.css',
 })
 export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   private router = inject(Router);
   private resenaService = inject(ResenaService);
+  private productService = inject(ProductService);
+  private servicioService = inject(ServicioService);
+  public session = inject(SessionService);
+  private messageService = inject(MessageService);
   @ViewChildren('homeVideo') videos!: QueryList<ElementRef<HTMLVideoElement>>;
   @ViewChildren('productTrack') productTrack!: QueryList<ElementRef<HTMLDivElement>>;
   private observer?: IntersectionObserver;
@@ -42,8 +53,23 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   resenas = signal<Resena[]>([]);
   resumen = signal<ResumenResenas>({ promedioGeneral: 0, total: 0, servicios: [], productos: [] });
   cargandoResenas = signal(true);
+  mostrarModalResena = signal(false);
+  tipoResena = signal<'servicio' | 'producto'>('servicio');
+  itemSeleccionado = signal<number | null>(null);
+  calificacionResena = signal(5);
+  comentarioResena = signal('');
+  enviandoResena = signal(false);
+  servicios = signal<Servicio[]>([]);
+  productos = signal<Producto[]>([]);
 
   ngOnInit(): void {
+    this.cargarResenasHome();
+    this.productService.obtenerProductos().subscribe({ next: p => { this.productos.set(p); this.seleccionarPrimero(); }, error: () => {} });
+    this.servicioService.obtenerServicios(true).subscribe({ next: s => { this.servicios.set(s); this.seleccionarPrimero(); }, error: () => {} });
+  }
+
+  cargarResenasHome(): void {
+    this.cargandoResenas.set(true);
     this.resenaService.obtenerRecientes(3).subscribe({ next: r => this.resenas.set(r), error: () => this.resenas.set([]), complete: () => this.cargandoResenas.set(false) });
     this.resenaService.obtenerResumen().subscribe({ next: r => this.resumen.set(r), error: () => {} });
   }
@@ -83,6 +109,38 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
       trackEl.style.transform = `translateX(${this.currentTranslate}px)`;
     };
     this.carouselInterval = setInterval(step, 16);
+  }
+
+  opcionesResena() {
+    return this.tipoResena() === 'servicio'
+      ? this.servicios().map(s => ({ id: s.idServicios, nombre: s.nombre }))
+      : this.productos().map(p => ({ id: p.idProducto, nombre: p.nombre }));
+  }
+  seleccionarPrimero(): void {
+    const opts = this.opcionesResena();
+    if (opts.length && !opts.some(o => o.id === this.itemSeleccionado())) this.itemSeleccionado.set(opts[0].id);
+  }
+  abrirModalResena(): void { this.seleccionarPrimero(); this.mostrarModalResena.set(true); }
+  cerrarModalResena(): void { this.mostrarModalResena.set(false); }
+  irALogin(): void { this.cerrarModalResena(); this.router.navigate(['/login']); }
+  enviarResena(): void {
+    if (!this.session.logueado) { this.irALogin(); return; }
+    const id = this.itemSeleccionado();
+    const comentario = this.comentarioResena().trim();
+    if (!id) { this.messageService.add({ severity: 'warn', summary: 'Selecciona un ?tem', detail: 'Elige un servicio o producto', life: 3000 }); return; }
+    if (comentario.length < 5) { this.messageService.add({ severity: 'warn', summary: 'Comentario corto', detail: 'Escribe al menos 5 caracteres', life: 3000 }); return; }
+    this.enviandoResena.set(true);
+    const payload = this.tipoResena() === 'servicio'
+      ? { idServicio: id, calificacion: this.calificacionResena(), comentario }
+      : { idProducto: id, calificacion: this.calificacionResena(), comentario };
+    this.resenaService.crear(payload).subscribe({
+      next: () => {
+        this.messageService.add({ severity: 'success', summary: 'Rese?a enviada', detail: 'Gracias por compartir tu experiencia', life: 3000 });
+        this.comentarioResena.set(''); this.calificacionResena.set(5); this.cerrarModalResena(); this.cargarResenasHome();
+      },
+      error: (err) => this.messageService.add({ severity: 'warn', summary: 'No se pudo enviar', detail: err?.error?.mensaje || 'Intenta nuevamente', life: 3500 }),
+      complete: () => this.enviandoResena.set(false)
+    });
   }
 
   navigateTo(path: string): void { this.router.navigate([path]); }
