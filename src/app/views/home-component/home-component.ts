@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChildren, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Resena, ResenaService, ResumenResenas } from '../../services/resena.service';
 import { ProductService, Producto } from '../../services/product.service';
 import { ServicioService, Servicio } from '../../services/servicio.service';
@@ -19,6 +19,7 @@ import { MessageService } from 'primeng/api';
 })
 export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
   private resenaService = inject(ResenaService);
   private productService = inject(ProductService);
   private servicioService = inject(ServicioService);
@@ -64,8 +65,18 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
 
   ngOnInit(): void {
     this.cargarResenasHome();
-    this.productService.obtenerProductos().subscribe({ next: p => { this.productos.set(p); this.seleccionarPrimero(); }, error: () => {} });
-    this.servicioService.obtenerServicios(true).subscribe({ next: s => { this.servicios.set(s); this.seleccionarPrimero(); }, error: () => {} });
+    this.productService.obtenerProductos().subscribe({ next: p => { this.productos.set(p); this.seleccionarPrimero(); this.abrirSiVieneDeLogin(); }, error: () => {} });
+    this.servicioService.obtenerServicios(true).subscribe({ next: s => { this.servicios.set(s); this.seleccionarPrimero(); this.abrirSiVieneDeLogin(); }, error: () => {} });
+  }
+
+  private reviewAutoIntent = false;
+  abrirSiVieneDeLogin(): void {
+    if (this.reviewAutoIntent) return;
+    const open = this.route.snapshot.queryParamMap.get('openReview') === '1';
+    if (open && this.session.logueado) {
+      this.reviewAutoIntent = true;
+      setTimeout(() => { document.getElementById('testimonios')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); this.abrirModalResena(); }, 200);
+    }
   }
 
   cargarResenasHome(): void {
@@ -120,9 +131,16 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     const opts = this.opcionesResena();
     if (opts.length && !opts.some(o => o.id === this.itemSeleccionado())) this.itemSeleccionado.set(opts[0].id);
   }
-  abrirModalResena(): void { this.seleccionarPrimero(); this.mostrarModalResena.set(true); }
+  abrirModalResena(): void {
+    if (!this.session.logueado) {
+      this.router.navigate(['/login'], { queryParams: { returnUrl: '/home#testimonios', openReview: '1' } });
+      return;
+    }
+    this.seleccionarPrimero();
+    this.mostrarModalResena.set(true);
+  }
   cerrarModalResena(): void { this.mostrarModalResena.set(false); }
-  irALogin(): void { this.cerrarModalResena(); this.router.navigate(['/login']); }
+  irALogin(): void { this.cerrarModalResena(); this.router.navigate(['/login'], { queryParams: { returnUrl: '/home#testimonios', openReview: '1' } }); }
   enviarResena(): void {
     if (!this.session.logueado) { this.irALogin(); return; }
     const id = this.itemSeleccionado();

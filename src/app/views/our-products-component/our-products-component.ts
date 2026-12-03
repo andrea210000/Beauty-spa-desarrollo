@@ -1,7 +1,7 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ToastModule } from 'primeng/toast';
 import { MessageService } from 'primeng/api';
 import { ProductService, Producto } from '../../services/product.service';
@@ -23,6 +23,7 @@ export class OurProductsComponent implements OnInit {
   private resenaService = inject(ResenaService);
   public session = inject(SessionService);
   public router = inject(Router);
+  private route = inject(ActivatedRoute);
   private messageService = inject(MessageService);
 
   cargando = signal(false);
@@ -44,9 +45,11 @@ export class OurProductsComponent implements OnInit {
         this.productos.set(lista);
         const existentes = new Set(lista.map(p => p.categoriaNombre));
         this.categorias.set(this.ordenCategorias.filter(c => existentes.has(c)));
-        const primero = lista[0]?.idProducto ?? null;
+        const qid = Number(this.route.snapshot.queryParamMap.get('productId'));
+        const primero = lista.find(p => p.idProducto === qid)?.idProducto ?? lista[0]?.idProducto ?? null;
         this.productoSeleccionado.set(primero);
         if (primero) this.cargarResenas(primero);
+        if (this.route.snapshot.queryParamMap.get('openReview') === '1') setTimeout(() => this.scrollToReviews(), 250);
       },
       error: () => this.messageService.add({ severity: 'error', summary: 'Error', detail: 'No se pudieron cargar los productos', life: 4000 }),
       complete: () => this.cargando.set(false),
@@ -55,7 +58,7 @@ export class OurProductsComponent implements OnInit {
   }
 
   cargarResumen(): void { this.resenaService.obtenerResumen().subscribe({ next: r => { const map: Record<number, ResumenItemResena> = {}; r.productos.forEach(p => map[p.id] = p); this.resumenProductos.set(map); }, error: () => {} }); }
-  cargarResenas(idProducto: number): void { this.productoSeleccionado.set(idProducto); this.resenaService.porProducto(idProducto).subscribe({ next: r => this.resenas.set(r), error: () => this.resenas.set([]) }); }
+  cargarResenas(idProducto: number, scroll = false): void { this.productoSeleccionado.set(idProducto); this.resenaService.porProducto(idProducto).subscribe({ next: r => this.resenas.set(r), error: () => this.resenas.set([]) }); if (scroll) this.scrollToReviews(); }
   resumenDe(idProducto: number) { return this.resumenProductos()[idProducto]; }
   estrellas(n: number): number[] { return [1,2,3,4,5].map(i => i <= Math.round(n) ? 1 : 0); }
   get categoriasVisibles(): string[] { const activo = this.filtro(); return activo ? [activo] : this.categorias(); }
@@ -75,7 +78,7 @@ export class OurProductsComponent implements OnInit {
   enviarResena(): void {
     const idProducto = this.productoSeleccionado();
     if (!idProducto) return;
-    if (!this.session.logueado) { this.messageService.add({ severity: 'warn', summary: 'Inicia sesi?n', detail: 'Debes iniciar sesi?n para dejar una rese?a', life: 3500 }); this.router.navigate(['/login']); return; }
+    if (!this.session.logueado) { this.router.navigate(['/login'], { queryParams: { returnUrl: '/products#resenas-productos', openReview: '1', productId: idProducto } }); return; }
     const comentario = this.comentario().trim();
     if (comentario.length < 5) { this.messageService.add({ severity: 'warn', summary: 'Comentario corto', detail: 'Escribe al menos 5 caracteres', life: 3000 }); return; }
     this.enviando.set(true);

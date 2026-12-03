@@ -47,7 +47,7 @@ export class ScheduleComponent implements OnInit {
       this.sinSesion.set(true);
       this.messageService.add({
         severity: 'info',
-        summary: 'Inicia sesión',
+        summary: 'Inicia sesi?n',
         detail: 'Debes iniciar sesión para agendar una cita',
         life: 3000,
       });

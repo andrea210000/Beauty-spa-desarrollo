@@ -1,7 +1,7 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ToastModule } from 'primeng/toast';
 import { MessageService } from 'primeng/api';
 import { Servicio, ServicioService } from '../../services/servicio.service';
@@ -23,6 +23,7 @@ export class ServicesComponent implements OnInit {
   private resenaService = inject(ResenaService);
   public session = inject(SessionService);
   public router = inject(Router);
+  private route = inject(ActivatedRoute);
   private messageService = inject(MessageService);
 
   cargando = signal(false);
@@ -66,7 +67,7 @@ export class ServicesComponent implements OnInit {
   enviarResena(): void {
     const idServicio = this.servicioSeleccionado();
     if (!idServicio) return;
-    if (!this.session.logueado) { this.messageService.add({ severity: 'warn', summary: 'Inicia sesi?n', detail: 'Debes iniciar sesi?n para dejar una rese?a', life: 3500 }); this.router.navigate(['/login']); return; }
+    if (!this.session.logueado) { this.router.navigate(['/login'], { queryParams: { returnUrl: '/services#resenas-servicios', openReview: '1', serviceId: idServicio } }); return; }
     const comentario = this.comentario().trim();
     if (comentario.length < 5) { this.messageService.add({ severity: 'warn', summary: 'Comentario corto', detail: 'Escribe al menos 5 caracteres', life: 3000 }); return; }
     this.enviando.set(true);

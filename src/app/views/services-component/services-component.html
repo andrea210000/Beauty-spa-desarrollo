@@ -100,7 +100,7 @@
 
             <p class="font-semibold mb-3">Deja tu reseña</p>
 
-            @if (!session.logueado) { <p class="text-sm text-brand-muted">Inicia sesión para calificar y comentar un servicio.</p> }
+            @if (!session.logueado) { <p class="text-sm text-brand-muted mb-4">Inicia sesi?n para calificar y comentar un servicio.</p><a [routerLink]="['/login']" [queryParams]="{returnUrl: '/services#resenas-servicios', openReview: '1'}" class="inline-block rounded-full bg-brand-berry text-white font-semibold px-5 py-2.5 hover:bg-brand-berryHover transition-colors">Iniciar sesi?n</a> }
 
             @else {
 
